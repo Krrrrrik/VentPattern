@@ -1,4 +1,4 @@
-# VentPattern · UX-02 主编辑器布局与操作组织
+> **2026-10-29 交互修订：本文件的旧版树形层级和圆角单控制点设计已被新讨论覆盖。** 优先审查 [UX-02/03 修订提案 v0.3](./UX-02_03_INTERACTION_REVISION_v03.md) 与 [可点击原型 v3](./prototypes/UX-02_interaction_v3.html)；其中单一开孔图案与控制器分组为候选方案，仍待产品确认。\n\n# VentPattern · UX-02 主编辑器布局与操作组织
 
 > v0.2 · 2026-10-29 · **产品反馈已落实，下一轮评审草案**  
 > 对应 [GitHub Issue #3](https://github.com/Krrrrrik/VentPattern/issues/3)  
