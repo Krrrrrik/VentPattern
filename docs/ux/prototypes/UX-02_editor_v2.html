@@ -166,7 +166,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-para
  if(!Number.isFinite(n)||(key!=='rotation'&&key!=='corner'&&n<=0)||(key==='corner'&&n<0)){showToast('请输入合法的尺寸或角度');renderProperties();return}
  checkpoint();
  if(key==='corner'){const maxR=Math.min(state.boundaryW,state.boundaryH)/2;state.cornerMM=Math.min(maxR,Math.max(0,state.cornerUnit==='percent'?n/100*maxR:n));}
- else if(key==='boundaryW'||key==='boundaryH'){state[key]=Math.min(750,Math.max(20,n));state.cornerMM=Math.min(state.cornerMM,Math.min(state.boundaryW,state.boundaryH)/2);}
+ else if(key==='boundaryW'||key==='boundaryH'){const p=state.cornerMM/(Math.min(state.boundaryW,state.boundaryH)/2);state[key]=Math.min(750,Math.max(20,n));const limit=Math.min(state.boundaryW,state.boundaryH)/2;state.cornerMM=Math.min(limit,state.cornerUnit==='percent'?p*limit:state.cornerMM);}
  else state[key]=Math.min(250,Math.max(key==='rotation'?-180:.5,n));
  render();
  }if(t.matches('[data-choice]')){const key=t.dataset.choice;checkpoint();if(key==='cornerUnit')state.cornerUnit=t.value;else state[key]=t.value;render()}});
@@ -189,7 +189,7 @@ canvas.addEventListener('pointermove',e=>{
   const nw=Math.max(20,Math.min(780,shapeDrag.w+signX*ddx)),nh=Math.max(20,Math.min(580,shapeDrag.h+signY*ddy));
   state.boundaryW=nw;state.boundaryH=nh;
   state.boundaryCX=shapeDrag.cx+(nw-shapeDrag.w)*signX/2;state.boundaryCY=shapeDrag.cy+(nh-shapeDrag.h)*signY/2;
-  state.cornerMM=Math.min(shapeDrag.r,Math.min(nw,nh)/2);
+  state.cornerMM=Math.min(Math.min(nw,nh)/2,state.cornerUnit==='percent'?shapeDrag.r/(Math.min(shapeDrag.w,shapeDrag.h)/2)*(Math.min(nw,nh)/2):shapeDrag.r);
  }
  renderDrawing();renderProperties();return;}
  if(!dragging)return;state.dx=dragFrom.dx+e.clientX-dragFrom.x;state.dy=dragFrom.dy+e.clientY-dragFrom.y;renderZoom()
