@@ -43,3 +43,9 @@
 任务：[Issue #10](https://github.com/Krrrrrik/VentPattern/issues/10)。
 
 **UX-09：Open / 评审未通过。DEV-01：HOLD，未获生产开发授权。**
+
+## 5. 图标体系修订：已换为 Lucide 官方 SVG（2026-10-29）
+
+再次核查 UX-02 v7 与 UX-09 v2 发现，两版实际代码都使用手写 SVG path 及部分 Unicode 文字符号，没有安装/调用成熟的图标库，因此此前“统一线性 SVG”不足以满足产品评审要求。现已将 **UX-09 v2 当前可点击 HTML** 的真实图标替换为取自开源 **Lucide** 官方 SVG 图标资源（ISC），以 24×24 viewBox、统一 1.8px 描边与一致的颜色/基线使用；覆盖对象列表、显隐、顶栏新建/撤销/保存/导出、缩放、新建页面分类和效果栈顺序。为确保评审 HTML 离线可打开，这些图标以**官方 SVG 路径内联**，不依赖运行时 CDN。正式 Electron/React 项目应直接使用 `lucide-react` 组件库并复用相同映射。
+
+最新文件：[UX-09 review v2（Lucide 图标）](./prototypes/UX-09_review_v2.html)。已在 Chromium headless 检查新建页面、编辑器、悬浮创建菜单能正常渲染并有 SVG 图标；无 pageerror。该验证仅证明图标替换没有破坏所测界面，**不代表完成 UX-09 全部产品验收**。
