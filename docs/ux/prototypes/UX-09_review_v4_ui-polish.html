@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>VentPattern · UX-09 交互修订 v4（非正式功能）</title>
+<style>
+:root{--surface:#f8f9fa;--line:#e4e7eb;--ink:#23272c;--muted:#727b87;--blue:#377bd6;--canvas:#e9edf1;--picked:#e8f0fc}
+*{box-sizing:border-box}html,body{height:100%;margin:0;font:13px/1.45 'Microsoft YaHei UI','Segoe UI',Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.4}.app{display:grid;grid-template-rows:48px minmax(0,1fr) 27px;height:100vh;min-width:850px;background:var(--surface)}header{display:flex;align-items:center;gap:10px;padding:0 15px;background:#fff;border-bottom:1px solid var(--line)}.brand{font-size:14px;font-weight:760;letter-spacing:-.4px;margin-right:6px}.quiet{color:var(--muted)}.name{margin:auto;font-weight:600;max-width:25%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ghost,.mini,.primary,.soft{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 11px;white-space:nowrap}.ghost:hover,.mini:hover,.soft:hover{background:#f3f5f8}.mini{padding:3px 7px}.primary{background:#25282d;color:#fff;border-color:#25282d}.soft{background:#edf2f8}.main{display:grid;grid-template-columns:240px minmax(310px,1fr) 320px;min-height:0}.left,.right{background:#fff;min-height:0;overflow:auto}.left{border-right:1px solid var(--line);position:relative}.right{border-left:1px solid var(--line)}.panel-top{height:45px;border-bottom:1px solid var(--line);padding:0 14px;display:flex;align-items:center;justify-content:space-between;font-weight:620}.section{padding:10px 9px 2px}.section-label{color:#87919d;font-size:11px;padding:8px 7px 5px}.tree{min-height:31px;border:0;background:transparent;border-radius:5px;text-align:left;display:flex;align-items:center;gap:8px;padding:5px 8px;width:100%;font-size:12px;color:#454d58}.tree:hover{background:#f2f5f9}.tree.active{background:var(--picked);color:#2366b4}.tree .txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.icon{font-size:14px;color:#778595;display:inline-flex;align-items:center;justify-content:center;flex:none;width:17px;height:19px}.icon svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}.tree .mini{display:none;border:none;color:#64707d;background:transparent}.tree:hover .mini,.tree.active .mini{display:inline-block}.left-note{margin:16px 12px 0;color:var(--muted);font-size:11px;line-height:1.6}.menu{position:absolute;top:45px;left:8px;width:224px;z-index:18;margin:0;padding:7px;border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:0 12px 32px #1112}.menu button{width:100%;margin:1px 0;text-align:left;border:0;background:#fff;padding:9px 10px;border-radius:6px}.menu button:hover{background:#f0f4fa}.menu .menu-head{padding:6px 9px;font-size:11px;color:#667587;border-bottom:1px solid var(--line);margin-bottom:5px}.work{position:relative;min-width:0;overflow:hidden;background:var(--canvas)}.work svg{height:100%;width:100%;display:block;touch-action:none;cursor:default}.work.mode-draw svg{cursor:crosshair}.work.mode-pan svg{cursor:grabbing}.toolbar-float{position:absolute;right:13px;bottom:13px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 8px #0000000a;display:flex;align-items:center;gap:4px;padding:4px;border-radius:8px}.toolbar-float button{border:0;background:transparent;padding:5px 8px}.toolbar-float span{font-size:11px;min-width:37px;text-align:center}.stage-banner{position:absolute;top:12px;left:50%;transform:translateX(-50%);border:1px solid #d4dfec;background:#ffffffeb;color:#48607a;border-radius:5px;font-size:11px;padding:5px 10px;white-space:nowrap;pointer-events:none}.workhint{position:absolute;bottom:14px;left:16px;max-width:55%;font-size:11px;color:#6b7681;background:#ffffffb5;padding:5px 8px;border-radius:4px;pointer-events:none}.prop-group{border-bottom:1px solid var(--line);padding:13px 16px 16px}.prop-title{font-weight:630;margin-bottom:11px}.meta{font-size:11px;color:var(--muted);line-height:1.65;margin-top:7px}.field{margin-bottom:11px}.field label{display:block;font-size:11px;color:#7f8a95;margin-bottom:4px}.field input,.field select{width:100%;min-height:33px;background:#f5f6f7;border:1px solid #e7e9ec;border-radius:6px;padding:4px 9px;outline:none}.field input:focus,.field select:focus{border-color:#7da8e8;background:#fff}.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row{display:flex;align-items:center;gap:8px}.row-between{display:flex;align-items:center;justify-content:space-between;gap:8px}.muted{color:var(--muted)}.full{width:100%}.sep{border:0;border-top:1px solid var(--line);margin:12px 0}.check{display:flex;align-items:center;gap:7px;font-size:12px;margin:8px 0}.check input{accent-color:var(--blue)}.effect{border:1px solid var(--line);border-radius:7px;padding:9px;margin:7px 0;font-size:12px}.effect .row-between{margin-bottom:4px}.badg{color:#2671c2;background:#eaf3fd;border-radius:4px;padding:2px 5px;font-size:10px}.stacktools button{border:1px solid #e5e7eb;background:white;border-radius:4px;padding:2px 5px}.stat{display:grid;grid-template-columns:1fr auto;gap:9px;font-size:12px;margin:9px 0}.stat span:last-child{font-variant-numeric:tabular-nums;font-weight:580}footer{border-top:1px solid var(--line);background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 13px;gap:10px;color:#68717e;font-size:11px}.toast{position:absolute;top:15px;right:15px;max-width:350px;background:#282e35;color:#fff;border-radius:8px;padding:10px 14px;font-size:12px;box-shadow:0 8px 24px #0002;z-index:10;display:none}.overlay{position:fixed;inset:0;background:#18202b65;display:flex;justify-content:center;align-items:center;z-index:20}.modal{background:#fff;width:min(490px,calc(100vw - 60px));border-radius:10px;box-shadow:0 20px 70px #0003;padding:21px 23px}.modal h2{font-size:17px;margin:0 0 12px}.modal .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.note{font-size:11px;line-height:1.75;background:#f5f7fa;border:1px solid #e9edf2;padding:9px 10px;border-radius:6px;color:#68737e;margin-top:9px}.scene-boundary{stroke:#111;stroke-width:1.1;vector-effect:non-scaling-stroke;fill:#fff}.scene-boundary.active{stroke:#367bd4;stroke-width:1.7}.hole{fill:#171717;cursor:pointer}.source-mark{fill:#fff;stroke:#6d79a5;stroke-width:1.7;vector-effect:non-scaling-stroke;cursor:pointer}.selected-mark{stroke:#367bd4}.excl{fill:#d9e0ee66;stroke:#7383a1;stroke-dasharray:5 4;stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}.node{fill:#fff;stroke:#367bd4;stroke-width:2;vector-effect:non-scaling-stroke;cursor:pointer}.hidden{display:none}@media(max-width:1080px){.main{grid-template-columns:195px minmax(320px,1fr) 290px}.left-note{font-size:10px}}
+
+/* UX09 v2: approved new-project workspace and direct geometry controls */
+.overlay.new-standalone{background:#f6f7f8}.overlay.new-standalone .new-project{box-shadow:0 14px 38px #0000000b;border:1px solid #e2e5e8}.modal.new-project{width:min(1120px,calc(100vw - 54px));padding:0;overflow:hidden}.new-project .new-top{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--line)}
+.new-project .new-body{display:grid;grid-template-columns:196px minmax(310px,1fr) 280px;min-height:610px}.new-project .new-nav{padding:22px 12px;background:#fafafa;border-right:1px solid var(--line)}.new-project .new-nav button{width:100%;text-align:left;background:transparent;border:0;border-radius:6px;padding:11px 12px;color:#5b6571}.new-project .new-nav button.current{background:#e9edf2;color:#222;font-weight:600}.new-project .new-main{display:flex;flex-direction:column}.new-project .shape-row{display:flex;gap:8px;padding:24px 18px 18px}.new-project .shape-tile{flex:1;min-width:0;min-height:86px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#4c5662;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.new-project .shape-tile.selected{border:2px solid #438be1;background:#f3f8ff}.new-project .new-preview{flex:1;background:#f7f7f7;display:flex;align-items:center;justify-content:center;min-height:320px;position:relative}.new-project .new-preview svg{max-width:80%;max-height:70%}.new-project .new-right{padding:25px 20px;border-left:1px solid var(--line);display:flex;flex-direction:column}.new-project .new-right .actions{margin-top:auto}.new-project .new-right .actions button{padding:9px 13px}.new-project .new-header-sub{font-size:11px;color:#8b929a;margin:2px 0 12px}.new-project .new-preview-note{position:absolute;bottom:15px;right:19px;color:#8c959f;font-size:11px}.new-project .new-title{margin:0;font-size:15px}.new-project .new-top button{background:transparent;border:0;font-size:19px;color:#6e7883}
+.resize-grip{fill:#fff;stroke:#377bd6;stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:nwse-resize}.radius-grip{fill:#e64b47;stroke:white;stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:nwse-resize;filter:drop-shadow(0 0 1px #a22)}.drag-editing .workhint{display:none}.no-pointer{pointer-events:none}.small-actions{display:flex;gap:7px;margin-top:9px}.small-actions button{flex:1}.source-hint{color:#69788b;font-size:11px;margin-top:5px}.subtle-label{color:#7f8a95;font-size:11px}.round-corner-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.mock-flag{font-size:11px;color:#7d8790}.tiny-icon{height:15px;width:15px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;vertical-align:middle}
+@media (max-width:1100px){.new-project .new-body{grid-template-columns:150px minmax(270px,1fr) 240px}.new-project .shape-row{padding:12px 9px;gap:5px}.new-project .shape-tile{font-size:11px}}
+.corner-float{position:absolute;z-index:15;background:#fff;border:1px solid #bed1e8;border-radius:7px;box-shadow:0 8px 22px #0002;padding:8px;display:flex;align-items:center;gap:5px;font-size:11px;min-width:160px}.corner-float input{width:65px;height:30px;border:1px solid #d7dce3;border-radius:4px;padding:4px 6px}.corner-float.hidden{display:none}
+/* Lucide SVG icon system: 24px viewBox, unified 1.8 strokes; independent of text/zoom. */
+.lucide{width:16px;height:16px;flex:none;display:inline-block;vertical-align:middle;color:inherit;stroke-width:1.8}.icon-label{display:inline-flex;align-items:center;justify-content:center;gap:6px}.icon-only{display:inline-flex;align-items:center;justify-content:center;min-width:29px;min-height:27px;padding:3px 5px}.toolbar-float button{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:27px}.toolbar-float .lucide,.stacktools .lucide{width:15px;height:15px}.new-nav button .lucide{margin-right:5px}.stacktools button{display:inline-flex;align-items:center;justify-content:center}.tree .icon{color:#697789}.tree.active .icon{color:#3678d4}
+/* v4: directional handles and interactive influence-field outlines */
+.left .section{padding:4px 10px}.left .section-primary{padding-top:14px;padding-bottom:13px;border-bottom:1px solid #edf0f3}.left .section-sub{padding-top:10px}.left .section-sub:has(.section-label) .section-label{font-size:11px;font-weight:620;color:#647284;padding:9px 7px 4px}.left .tree{padding-left:10px;min-height:34px}.left .tree .txt{font-size:12px}.left .tree.active{background:#e8f0fc}.menu{width:216px}.menu button{display:flex;align-items:center;gap:8px}.radius-grip[data-corner="1"],.radius-grip[data-corner="3"]{cursor:nesw-resize}.radius-grip[data-corner="0"],.radius-grip[data-corner="2"]{cursor:nwse-resize}.source-node{fill:#fff;stroke:#2869c6;stroke-width:1.9;vector-effect:non-scaling-stroke;pointer-events:all}.source-node.first{fill:#2869c6;stroke:white}.draft-segment{fill:none;stroke:#2e76c7;stroke-width:2.6;vector-effect:non-scaling-stroke}.draft-guide{fill:none;stroke:#4888d4;stroke-width:1.7;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}.source-shape{stroke:#5b7cbb;stroke-width:2.1;vector-effect:non-scaling-stroke}.new-project .new-preview g{fill:white;stroke:#292e35;stroke-width:1.5}.editor-hint{font-size:11px;color:#647284;padding:8px 12px;line-height:1.55}.section-total{float:right;color:#929da9;font-weight:400}.tree-sub{margin-left:12px}.source-hover-tip{font-size:11px;fill:#2d6fb7;pointer-events:none}
+
+/* v4: per-corner Affinity-style diagonal directions and manipulable Field visuals */
+.resize-grip[data-resize="nw"],.resize-grip[data-resize="se"],.radius-grip[data-corner="0"],.radius-grip[data-corner="2"]{cursor:nwse-resize}
+.resize-grip[data-resize="ne"],.resize-grip[data-resize="sw"],.radius-grip[data-corner="1"],.radius-grip[data-corner="3"]{cursor:nesw-resize}
+.resize-grip[data-resize="n"],.resize-grip[data-resize="s"]{cursor:ns-resize}
+.resize-grip[data-resize="e"],.resize-grip[data-resize="w"]{cursor:ew-resize}
+.source-range-disk{fill:#468fe1;fill-opacity:.14;stroke:none;cursor:pointer}
+.source-range-outline{fill:none;stroke:#357dd0;stroke-width:1.4;stroke-dasharray:5 3;vector-effect:non-scaling-stroke;cursor:crosshair}
+.source-range-handle{fill:#fff;stroke:#286cd0;stroke-width:1.7;vector-effect:non-scaling-stroke;cursor:ew-resize}
+.source-center-handle{fill:#276fcb;stroke:#fff;stroke-width:2.1;vector-effect:non-scaling-stroke;cursor:move}
+.source-curve{fill:none;stroke:#256bc1;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer}
+.source-band{fill:none;stroke:#438be1;stroke-opacity:.14;stroke-linecap:round;stroke-linejoin:round;pointer-events:stroke}
+.source-offset{fill:none;stroke:#337acb;stroke-width:1;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;pointer-events:stroke}
+.source-node{cursor:move}
+.source-tangent-line{stroke:#63a0df;stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:none}
+.source-tangent-handle{fill:#fff;stroke:#3078ce;stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:move}
+.draft-anchor-drag{fill:none;stroke:#3e84d8;stroke-dasharray:3 2;stroke-width:1.3;vector-effect:non-scaling-stroke;pointer-events:none}
+
+/* UX-09 task-first desktop design system */
+:root{
+ --space-1:4px;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:32px;
+ --control-height:32px;--tree-row-height:32px;--section-height:40px;
+ --panel-padding:16px;--header-height:48px;--status-height:28px;
+ --radius-sm:4px;--radius-md:8px;
+ --surface:#f6f7f9;--line:#e3e7ec;--ink:#252a32;--muted:#697583;--blue:#3173ca;--canvas:#e9edf1;--picked:#eaf2ff
+}
+.app{grid-template-rows:var(--header-height) minmax(0,1fr) var(--status-height);background:var(--surface);min-width:980px}
+header{gap:8px;padding:0 16px;box-shadow:0 1px 0 #e8eaed}
+header .brand{font-size:14px;font-weight:750;letter-spacing:-.25px;margin-right:12px}
+header .name{font-size:12px;font-weight:600;color:#475463;max-width:25%}
+header>.quiet{font-size:10px!important;white-space:nowrap}
+header button{min-height:32px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;border-radius:4px;font-size:12px}
+header .primary{background:#2868b8;border-color:#2868b8;color:#fff}
+header .primary:hover{background:#205ba4}
+header .lucide{width:16px;height:16px;flex:none}
+.main{grid-template-columns:240px minmax(420px,1fr) 320px}
+.left,.right{background:#fff}
+.panel-top{height:40px;padding:0 16px;font-size:12px;font-weight:680}
+.panel-top .quiet{font-size:11px;font-weight:450;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:185px}
+.panel-top .mini{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:4px;border:1px solid transparent;border-radius:5px}
+.panel-top .mini:hover{background:#ecf2fa;border-color:var(--line)}
+.section{padding:8px 8px 0}.section.section-sub{padding-top:12px}
+.section-label{font-size:11px;font-weight:650;color:#778394;padding:4px 8px 7px;letter-spacing:.1px}
+.tree{height:32px;min-height:32px;border-radius:5px;gap:8px;padding:0 8px;margin:1px 0}
+.tree .icon{width:18px;height:18px}.tree .icon svg{width:16px;height:16px}
+.tree .tree.txt{height:30px;min-height:30px;padding:0;border:0;background:transparent;flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:inherit;font-size:12px;text-align:left}
+.tree.active{background:var(--picked);color:#205fae}
+.tree .mini{width:24px;height:24px;padding:3px;background:transparent;border:0;display:inline-flex;align-items:center;justify-content:center}
+.tree .mini:hover{background:#dce8f7}
+.tree.inactive .tree.txt{color:#8d96a0}
+.tree-state{display:inline-flex;gap:4px;color:#8b6971;font-size:10px;white-space:nowrap}
+.tree-state span{padding:1px 3px;border-radius:3px;background:#f4f1f2}
+.menu{top:40px;left:8px;width:224px;padding:6px;border-radius:8px;box-shadow:0 12px 30px #2330421c}
+.menu button{min-height:32px;padding:7px 10px;font-size:12px;border-radius:5px}
+.work{background:var(--canvas)}
+.workhint{font-size:11px;max-width:440px;bottom:16px;left:16px;line-height:1.5;color:#687482;background:#fffffff2;border:1px solid #dfe5ea;padding:8px 10px;border-radius:5px}
+.stage-banner{top:16px;background:#ffffffee;color:#657381;border:1px solid #dfe4ea;padding:5px 9px;border-radius:4px}
+.toolbar-float{right:16px;bottom:16px;padding:4px;gap:2px;border-radius:8px;box-shadow:0 4px 16px #22222210}
+.toolbar-float button{width:28px;height:28px;padding:5px;border-radius:4px}
+.toolbar-float button:hover{background:#edf2f7}
+.toolbar-float .lucide{width:15px;height:15px}
+.toolbar-float span{font-size:11px;min-width:43px;font-variant-numeric:tabular-nums}
+.mode-strip{position:absolute;left:16px;top:16px;z-index:8;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);background:#fff;border:1px solid #ccd9e7;border-radius:8px;box-shadow:0 6px 22px #1d3a5c1b;padding:8px 8px 8px 12px}
+.mode-strip.hidden{display:none}
+.mode-strip-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
+.mode-strip-copy strong{font-size:12px;font-weight:680;color:#2c5f9e}
+.mode-strip-copy span{font-size:11px;color:#667589;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:330px}
+.mode-strip button{height:28px;min-height:28px;white-space:nowrap;padding:0 9px;font-size:11px;display:inline-flex;align-items:center}
+.mode-dismiss{border:1px solid var(--line);border-radius:5px;background:#fff;color:#5e6975}
+.mode-dismiss:hover{background:#f2f5f8}
+.prop-group{padding:16px;border-color:#edf0f3}.prop-group:first-child{padding-top:16px}
+.prop-title{font-size:12px;font-weight:700;color:#2e3945;margin-bottom:12px}
+.muted-label{font-weight:500;color:#778493}.section-count{font-size:11px;font-weight:550;color:#758294;margin-left:4px}
+.meta{font-size:11px;line-height:1.55;color:#77828e;margin:8px 0 0}
+.field{margin-bottom:12px}.field:last-child{margin-bottom:0}
+.field label{font-size:11px;font-weight:500;color:#718091;margin-bottom:5px}
+.field input,.field select{min-height:32px;height:32px;padding:4px 10px;background:#fff;border:1px solid #dbe1e7;border-radius:4px;font-size:12px;color:#253447;font-variant-numeric:tabular-nums}
+.field input:hover,.field select:hover{border-color:#c5d0dc}
+.field input:focus,.field select:focus{border-color:#367dd1;box-shadow:0 0 0 2px #367dd121;background:#fff}
+.field input:disabled,.field select:disabled{background:#f2f4f6;color:#88939f;border-color:#e5e8ec}
+.cols{gap:8px}
+.prop-group button.full{height:32px;min-height:32px;padding:0 10px;font-size:12px;border-radius:5px}
+.prop-group button.primary{background:#2868b8;color:#fff;border-color:#2868b8}
+.prop-group button.primary:hover{background:#205ba4}
+.state-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:8px;row-gap:4px}
+.state-grid .check{margin:0;min-height:30px;white-space:nowrap}
+.state-grid input{margin:0 5px 0 0}
+.binding-row{background:#f8fafc;border:1px solid #e5ebf1;border-radius:6px;padding:12px;margin:0 0 10px}
+.binding-row strong{font-size:12px;font-weight:650}.binding-row .field{margin-top:10px}
+.binding-state{font-size:10px;color:#53779b}
+.source-overview{padding-bottom:12px}.source-overview .prop-title{margin-bottom:3px}
+.danger-group{padding-top:12px;padding-bottom:12px}.danger-group .ghost{color:#825c61}
+.effect{border:1px solid #e1e7ee;background:#fff;padding:12px;margin:8px 0;border-radius:6px}
+.effect strong{font-size:11px;font-weight:620}.effect .field{margin:8px 0 0}
+.stacktools button{width:25px;height:25px;padding:4px;display:inline-flex;align-items:center;justify-content:center}
+.stacktools svg{width:15px;height:15px}.stacktools .stack-link{width:auto;padding:3px 6px;font-size:10px;color:#41678f;border:1px solid #dce4ed;border-radius:4px}.binding-switch{font-size:11px;color:#687684;margin:7px 0 0}
+.empty-effect{padding:4px 0 1px}.empty-effect button{margin-top:12px}
+.stat{row-gap:10px}.stat span:nth-child(2n){font-variant-numeric:tabular-nums;font-weight:600;color:#465361}
+footer{font-size:10px;padding:0 16px}
+.new-project .new-top{height:48px;padding:0 24px}
+.new-project .new-nav{padding:20px 12px}.new-project .new-nav button{min-height:36px;padding:8px 12px;font-size:12px}
+.new-project .shape-row{gap:8px;padding:20px 18px 16px}.new-project .shape-tile{min-height:88px;border-radius:6px;font-size:12px}
+.new-project .shape-tile.selected{border:1px solid #3173ca;box-shadow:inset 0 0 0 1px #3173ca}
+.new-project .new-right{padding:24px 20px}.new-project .new-right .actions button{min-height:32px;font-size:12px}
+</style></head><body>
+<div class="app">
+<header><div class="brand">VentPattern</div><button class="ghost icon-label" onclick="openNew()" title="新建"><svg class="lucide lucide-file-plus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg>新建</button><button class="ghost icon-label" onclick="undo()" title="Ctrl+Z"><svg class="lucide lucide-undo-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>撤销</button><button class="ghost icon-label" onclick="goFit()"><svg class="lucide lucide-maximize" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>适合窗口</button><span class="name" id="docTitle">未命名项目 · 交互原型</span><span class="quiet" style="font-size:11px">UX-09 / 仅交互评审</span><button class="ghost icon-label" onclick="openSave()"><svg class="lucide lucide-save" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>保存 .vpd</button><button class="primary icon-label" onclick="openExport()"><svg class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>导出</button></header>
+<div class="main">
+<aside class="left"><div class="panel-top">对象 <button class="mini icon-only" id="addbtn" onclick="toggleMenu()" title="添加对象" aria-label="添加对象" aria-haspopup="true" aria-expanded="false"><svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></div><div id="addMenu" class="menu hidden"></div>
+<div class="section section-primary"><div id="primaryList"></div></div><div class="section section-sub" id="excludeSection"><div class="section-label">排除区域 <span class="section-total" id="excludeCount"></span></div><div id="regionList"></div></div><div class="section section-sub" id="sourceSection"><div class="section-label">干扰源 <span class="section-total" id="sourceCount"></span></div><div id="sourceList"></div></div>
+</aside>
+<section class="work" id="work"><svg id="scene" viewBox="0 0 800 560" aria-label="设计交互画布"><rect x="0" y="0" width="800" height="560" fill="transparent" id="background"/><g id="camera"><g id="geometry"></g></g></svg><div class="mode-strip hidden" id="modeStrip" role="status"><div class="mode-strip-copy"><strong id="modeTitle">绘制</strong><span id="modeDetail"></span></div><button id="modeFinish" class="soft" type="button" onclick="commitSource(false)" style="display:none">完成线源 · Enter</button><button class="mode-dismiss" type="button" onclick="cancelCurrentTool()">取消 · Esc</button></div><div class="stage-banner" id="stageBanner">仅交互评审 · 孔位简化预览</div><div class="workhint" id="workhint">单击白色区域选中主边界；单击黑孔选中图案；中键平移、滚轮缩放</div><div class="corner-float hidden" id="cornerFloat"><span id="cornerTitle">圆角</span><input id="cornerValue" type="number" step="0.1" min="0" onkeydown="cornerInputKey(event)"/><span>mm</span></div><div class="toolbar-float"><button onclick="zoomBy(.82)" title="缩小" aria-label="缩小"><svg class="lucide lucide-minus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button><span id="zoomLabel">100%</span><button onclick="zoomBy(1.22)" title="放大" aria-label="放大"><svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button><button onclick="goFit()" title="适合窗口" aria-label="适合窗口"><svg class="lucide lucide-maximize" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button></div><div class="toast" id="toast"></div></section>
+<aside class="right"><div class="panel-top">属性 <span class="quiet" id="selTitle">尚未选中</span></div><div id="inspector"></div></aside></div>
+<footer><span id="statusLeft">UX-09 · 流程交互评审｜未连接真实文件系统</span><span id="statusRight">单位 mm · 局部孔位优化关闭</span></footer>
+</div><div id="modalRoot"></div>
+<script>
+const $=id=>document.getElementById(id);
+let st,history=[],selection=null,mode='select',drawing=null,sourceKind='point',areaShape='path',excludeKind='rect',drawPoints=[],draftCursor=null,suppressClick=false,nodeMode=false,view={zoom:1,x:0,y:0},currentHoles=[];let toastTimer=null,fitTransform={ox:100,oy:100,scale:3.5},shapeGesture=null,newDraft=null,menuLevel='main';
+const newState=()=>({id:'ux09-demonstration',name:'未命名项目',width:160,height:100,radius:0,radii:[0,0,0,0],linkedCorners:true,originX:0,originY:0,shape:'roundrect',converted:false,originShape:null,configured:true,diam:8,gap:2,array:'rect',gridOffsetX:0,gridOffsetY:0,exclusions:[],sources:[],effects:[],optC:false,dirty:false});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function persist(){history.push(JSON.stringify(st));if(history.length>60)history.shift();st.dirty=true;}
+function undo(){if(!history.length)return toast('没有可撤销的文档操作');st=JSON.parse(history.pop());mode='select';nodeMode=false;drawing=null;selection=null;render();toast('已撤销上一步文档操作');}
+function toast(msg){const el=$('toast');el.textContent=msg;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',3000);}
+function setModal(title,body,buttons){$('modalRoot').innerHTML='<div class="overlay" id="modalBg"><div class="modal"><h2>'+title+'</h2>'+body+'<div class="actions">'+buttons+'</div></div></div>';}
+function closeModal(){$('modalRoot').innerHTML='';}
+// Confirmed UX01 v4 new-project layout; no Artboard section.
+function openNew(){
+  newDraft={shape:'roundrect',w:160,h:100,name:'未命名项目',tab:'basic'};
+  const body=`<div class="overlay new-standalone"><div class="modal new-project"><div class="new-top"><div><span class="muted">VentPattern</span> &nbsp; <strong>新建项目</strong></div><div><button onclick="closeModal()" title="关闭新建页">×</button></div></div>
+   <div class="new-body"><nav class="new-nav"><div class="new-header-sub">创建方式</div><button class="current" data-newtab="basic" onclick="newTab('basic')"><svg class="lucide lucide-panel-left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg> &nbsp; 基础形状</button><button data-newtab="examples" onclick="newTab('examples')"><svg class="lucide lucide-layout-template" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/></svg> &nbsp; 示例模板</button><button data-newtab="mine" onclick="newTab('mine')"><svg class="lucide lucide-folder" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg> &nbsp; 我的模板</button><button data-newtab="recent" onclick="newTab('recent')"><svg class="lucide lucide-undo-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg> &nbsp; 最近项目</button></nav>
+   <section class="new-main"><div id="newShapeArea"><div class="subtle-label" style="padding:20px 18px 0">选择设计边界</div><div class="shape-row" id="newShapeRow"></div></div><div class="new-preview"><div id="newPreview"></div><div id="newPreviewSize" class="new-preview-note"></div></div></section>
+   <aside class="new-right"><strong>项目设置</strong><div class="field" style="margin-top:20px"><label>项目名称</label><input id="newName" value="未命名项目" oninput="newDraft.name=this.value"/></div><hr class="sep" style="margin:10px 0 20px"/><div class="subtle-label" style="margin-bottom:12px">设计边界</div><div class="cols"><div class="field"><label>宽度</label><input id="newW" type="number" min="10" value="160" oninput="newDraft.w=Number(this.value);refreshNewPreview()"/></div><div class="field"><label>高度</label><input id="newH" type="number" min="10" value="100" oninput="newDraft.h=Number(this.value);refreshNewPreview()"/></div></div><div class="meta">单位 mm；创建主设计边界和默认开孔图案，后续均可修改。</div><div class="actions"><button class="ghost" onclick="closeModal()">取消</button><button class="primary" onclick="createProject()">创建项目</button></div></aside></div></div></div>`;
+  $('modalRoot').innerHTML=body;newTab('basic');
+}
+function newTab(tab){newDraft.tab=tab;document.querySelectorAll('[data-newtab]').forEach(b=>b.classList.toggle('current',b.dataset.newtab===tab));let area=$('newShapeArea');if(tab!=='basic'){area.innerHTML='<div style="padding:24px"><strong>'+({examples:'示例模板',mine:'我的模板',recent:'最近项目'}[tab])+'</strong><p class="meta">此评审页保留 UX-01 v4 的分类入口，但尚未连接真实项目与模板资源。可返回「基础形状」继续新建。</p></div>';return;}
+area.innerHTML='<div class="subtle-label" style="padding:20px 18px 0">选择设计边界</div><div class="shape-row" id="newShapeRow"></div>';refreshNewPreview();}
+function selectNewShape(shape){newDraft.shape=shape;refreshNewPreview();}
+function refreshNewPreview(){if(!newDraft||newDraft.tab!=='basic')return;const types=[['circle','圆形'],['square','正方形'],['roundrect','矩形'],['ellipse','椭圆形'],['custom','自定义']];const symbols={circle:'<circle cx="20" cy="20" r="12"/>',square:'<rect x="8" y="8" width="24" height="24"/>',roundrect:'<rect x="4" y="10" width="32" height="20"/>',ellipse:'<ellipse cx="20" cy="20" rx="16" ry="10"/>',custom:'<path d="M10 9 L29 8 L34 26 L17 33 L7 22 Z"/>'};let tiles=$('newShapeRow');if(tiles)tiles.innerHTML=types.map(([id,label])=>'<button class="shape-tile '+(newDraft.shape===id?'selected':'')+'" onclick="selectNewShape(\''+id+'\')"><svg viewBox="0 0 40 40" width="39" height="39" fill="none" stroke="currentColor" stroke-width="1.2">'+symbols[id]+'</svg>'+label+'</button>').join('');let w=Number(newDraft.w)||160,h=Number(newDraft.h)||100;if(newDraft.shape==='circle'||newDraft.shape==='square')h=w;let rw=420,rh=265,sc=Math.min(rw/Math.max(w,1),rh/Math.max(h,1)),sw=Math.max(0,w*sc),sh=Math.max(0,h*sc);let shapeSVG=newDraft.shape==='ellipse'||newDraft.shape==='circle'?'<ellipse cx="210" cy="140" rx="'+sw/2+'" ry="'+sh/2+'"/>':newDraft.shape==='custom'?'<path d="M'+(210-sw/2)+' '+(140-sh*.3)+' L'+(210+sw*.2)+' '+(140-sh/2)+' L'+(210+sw/2)+' '+(140+sh*.15)+' L210 '+(140+sh/2)+' L'+(210-sw/2)+' '+(140+sh*.3)+' Z"/>':'<rect x="'+(210-sw/2)+'" y="'+(140-sh/2)+'" width="'+sw+'" height="'+sh+'"/>';
+$('newPreview').innerHTML='<svg width="440" height="300" viewBox="0 0 420 280"><g fill="#fff" stroke="#292e35" stroke-width="1.6">'+shapeSVG+'</g></svg>';$('newPreviewSize').textContent=w+' × '+h+' mm';if(newDraft.shape==='custom')$('newPreviewSize').textContent+=' · 自由 Path 后续在编辑器中调整';}
+function createProject(){if(newDraft.shape==='custom')return toast('自由 Path 新建仍需真实节点工具；此原型暂不可直接创建自定义边界');let w=Number(newDraft.w),h=Number(newDraft.h);if(w<10||h<10||!Number.isFinite(w+h))return toast('请输入有效宽高（至少 10 mm）');if(st&&st.dirty&&!confirm('当前存在未保存的演示状态。确实开始新项目？'))return;st=newState();st.width=w;st.height=(newDraft.shape==='circle'||newDraft.shape==='square')?w:h;st.shape=newDraft.shape==='ellipse'||newDraft.shape==='circle'?'ellipse':newDraft.shape==='custom'?'roundrect':'roundrect';st.radius=0;st.radii=[0,0,0,0];st.name=newDraft.name?.trim()||'未命名项目';st.configured=true;history=[];selection='boundary';closeModal();goFit();render();if(newDraft.shape==='custom')toast('自定义边界需要创建后通过「转换为曲线」进入节点编辑；真实自由路径仍待实现。');}
+function openSave(){setModal('保存项目 · 交互走查','<div class="field"><label>文件名（演示）</label><input id="saveName" value="'+esc(st.name)+'.vpd" /></div><div class="note">流程示意：正式软件将以单个版本化 JSON 写入 .vpd，失败时保留原工程。本低保真评审页不访问磁盘，也不生成项目文件。</div>','<button class="ghost" onclick="closeModal()">取消</button><button class="primary" onclick="finishSaveMock()">确认保存流程</button>');}
+function finishSaveMock(){const n=$('saveName').value.trim();if(!n.toLowerCase().endsWith('.vpd'))return toast('工程文件使用 .vpd 扩展名');st.name=n.slice(0,-4);closeModal();render();toast('已完成保存交互走查；没有实际写入文件');}
+function openExport(){setModal('导出','<div class="field"><label>格式</label><select id="exportType"><option value="svg">SVG · 矢量轮廓</option><option disabled>DXF · 尚未实现</option><option disabled>STEP · 尚未实现</option></select></div><div class="field"><label>导出内容</label><div>有效孔轮廓</div></div><label class="check"><input id="incBoundary" type="checkbox"/> 包含主设计边界</label><div class="stat"><span>导出对象</span><span>'+currentHoles.length+' 个示意孔</span><span>坐标单位</span><span>mm</span><span>物理范围</span><span>'+st.width+' × '+st.height+' mm</span></div><div class="note">评审页未连接实际 SVG 导出器。此处完成导出选项检查，点击「导出」会明确提示尚未写入文件，不再出现二级摘要页面。</div>','<button class="ghost" onclick="closeModal()">取消</button><button class="primary" onclick="finishExportMock()">导出</button>');}
+function finishExportMock(){let on=$('incBoundary').checked;if(!on&&currentHoles.length===0)return toast('当前没有可导出的孔轮廓');closeModal();toast('已确认导出交互设置；原型未生成 SVG 文件');}
+/* Lucide official SVG icons (ISC). Kept inline for standalone/offline UX review; production: lucide-react. */
+const lucidePaths={'square':'<rect width="18" height="18" x="3" y="3" rx="2"/>','square-dashed':'<path d="M5 3a2 2 0 0 0-2 2"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M9 3h1"/><path d="M9 21h1"/><path d="M14 3h1"/><path d="M14 21h1"/><path d="M3 9v1"/><path d="M21 9v1"/><path d="M3 14v1"/><path d="M21 14v1"/>','grip':'<circle cx="12" cy="5" r="1"/><circle cx="19" cy="5" r="1"/><circle cx="5" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="12" cy="19" r="1"/><circle cx="19" cy="19" r="1"/><circle cx="5" cy="19" r="1"/>','crosshair':'<circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/>','move-diagonal':'<path d="M11 19H5v-6"/><path d="M13 5h6v6"/><path d="M19 5 5 19"/>','route':'<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>','circle-dashed':'<path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/>','shapes':'<path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/>','eye':'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>','eye-off':'<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>','lock':'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>','plus':'<path d="M5 12h14"/><path d="M12 5v14"/>','minus':'<path d="M5 12h14"/>','maximize':'<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>','file-plus':'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/>','undo-2':'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>','save':'<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>','download':'<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>','layout-template':'<rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/>','folder':'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>','arrow-left':'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>','arrow-up':'<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>','arrow-down':'<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>','panel-left':'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/>','circle':'<circle cx="12" cy="12" r="10"/>'};const iconAliases={'boundary':'square','exclude':'square-dashed','pattern':'grip','point':'crosshair','line':'move-diagonal','curve':'route','ring':'circle-dashed','area':'shapes','eyeoff':'eye-off'};function icon(name){const key=iconAliases[name]||name;const p=lucidePaths[key]||lucidePaths.square;return '<svg class="lucide lucide-'+key+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+p+'</svg>';}
+function toggleMenu(level){
+ const m=$('addMenu');if(level===undefined&&!m.classList.contains('hidden')){m.classList.add('hidden');$('addbtn').setAttribute('aria-expanded','false');return;}
+ menuLevel=level||'main';m.classList.remove('hidden');$('addbtn').setAttribute('aria-expanded','true');
+ const contents={main:[['排除区域','exclude','square-dashed'],['干扰源','source','route']],exclude:[['矩形','rect','square'],['圆角矩形','roundrect','square-dashed'],['椭圆','ellipse','circle'],['自由闭合路径','path','route']],source:[['点干扰源','point','crosshair'],['线干扰源','line','route'],['面干扰源','area','shapes']],area:[['矩形面','area:rect','square'],['圆角矩形面','area:roundrect','square-dashed'],['椭圆面','area:ellipse','circle'],['自由路径面','area:path','route']]};
+ const items=contents[menuLevel]||[];
+ m.innerHTML='<div class="menu-head">'+(menuLevel==='main'?'添加对象':`<button onclick="toggleMenu('${menuLevel==='area'?'source':'main'}')">${icon('arrow-left')} 返回</button>` )+'</div>'+
+ items.map(([label,id,ico])=>`<button onclick="${menuLevel==='main'||(menuLevel==='source'&&id==='area')?`toggleMenu('${id}')`:`beginAdd('${menuLevel==='area'?'source':menuLevel}','${id}')`}">${icon(ico)} ${label}</button>`).join('');
+}
+function beginAdd(m,type){
+ suppressClick=false;mode=m;excludeKind=m==='exclude'?type:excludeKind;
+ if(m==='source'){sourceKind=type.startsWith('area:')?'area':type;areaShape=type.startsWith('area:')?type.split(':')[1]:'path';}
+ nodeMode=false;drawing=null;drawPoints=[];draftCursor=null;selection=null;
+ $('addMenu').classList.add('hidden');$('addbtn').setAttribute('aria-expanded','false');render();
+ // Drawing guidance is shown persistently in the contextual mode bar.
+}
+function selectObject(type,id){if(mode!=='select')return;hideCornerInput();selection=type+(id===undefined?'':':'+id);nodeMode=false;render();}
+function objBySelection(){let [type,id]=(selection||'').split(':');return {type,id};}
+// Live numeric edits: one undo checkpoint per continuous field edit, no inspector re-render until commit.
+let liveInputActive=false;
+function liveCheckpoint(){if(!liveInputActive){persist();liveInputActive=true;}}
+function finishLiveInput(){if(liveInputActive){liveInputActive=false;render();}}
+function liveRender(){renderCanvas();const counter=document.getElementById('liveHoleCount');if(counter)counter.textContent=currentHoles.length;}
+function previewParam(prop,raw){if(raw.trim()==='')return;let value=Number(raw);const range={width:[20,600],height:[20,600],diam:[.1,100],gap:[0,50],gridOffsetX:[-300,300],gridOffsetY:[-300,300]};if(!Number.isFinite(value)||(range[prop]&&(value<range[prop][0]||value>range[prop][1])))return;liveCheckpoint();st[prop]=value;if(prop==='width'||prop==='height')clampRadii();liveRender();}
+function previewCorner(idx,raw){if(raw.trim()==='')return;const val=Number(raw);if(!Number.isFinite(val)||val<0)return;liveCheckpoint();const radius=Math.min(val,st.width/2,st.height/2);if(st.linkedCorners)st.radii=[radius,radius,radius,radius];else st.radii[idx]=radius;st.radius=st.radii[0];liveRender();}
+function previewEntity(type,id,key,raw){if(raw.trim()==='')return;let value=Number(raw);if(!Number.isFinite(value))return;let ob=(type==='source'?st.sources:st.exclusions).find(q=>String(q.id)===String(id));if(!ob||ob.locked||(['w','h','range'].includes(key)&&value<=0))return;liveCheckpoint();if(['x','y'].includes(key)&&ob.pts?.length){let delta=value-ob[key];for(const p of ob.pts)p[key]+=delta;}ob[key]=value;liveRender();}
+function previewEffect(id,key,raw){if(raw.trim()==='')return;let value=Number(raw);if(!Number.isFinite(value)||value<=0)return;let effect=st.effects.find(e=>e.id===id);if(!effect)return;liveCheckpoint();effect[key]=value;liveRender();}
+function changeParam(prop,val){let n=Number(val);if(!Number.isFinite(n))return toast('请输入有效数字');const ranges={width:[20,600],height:[20,600],radius:[0,300],diam:[.1,100],gap:[0,50],gridOffsetX:[-300,300],gridOffsetY:[-300,300]};if(ranges[prop]&&(n<ranges[prop][0]||n>ranges[prop][1]))return toast('数值超出此原型的演示范围');persist();st[prop]=n;if(prop==='radius'){st.radii=[n,n,n,n];}if(prop==='width'||prop==='height'){clampRadii();}render();}
+function clampRadii(){const max=Math.min(st.width,st.height)/2;st.radii=st.radii.map(x=>Math.max(0,Math.min(x,max)));st.radius=st.radii[0];}
+function setShape(v){persist();st.shape=v;st.radius=v==='roundrect'?Math.min(st.radius,st.width/2,st.height/2):0;if(v==='circle')st.height=st.width;clampRadii();render();}
+function changeCorner(idx,val){let n=Number(val);if(!Number.isFinite(n)||n<0)return toast('圆角半径必须为非负数');persist();n=Math.min(n,st.width/2,st.height/2);if(st.linkedCorners){st.radii=[n,n,n,n];}else{st.radii[idx]=n;}st.radius=st.radii[0];render();}
+let lastCornerPointer=null;let floatingCornerIndex=null;function hideCornerInput(){floatingCornerIndex=null;let f=$('cornerFloat');if(f)f.classList.add('hidden');}function openCornerInput(i,cx,cy){floatingCornerIndex=i;let f=$('cornerFloat'),r=$('work').getBoundingClientRect();f.style.left=Math.max(5,Math.min(cx-r.left+14,r.width-180))+'px';f.style.top=Math.max(5,Math.min(cy-r.top-15,r.height-55))+'px';$('cornerTitle').textContent=['左上','右上','右下','左下'][i];$('cornerValue').value=Number(st.radii[i].toFixed(2));f.classList.remove('hidden');$('cornerValue').focus();$('cornerValue').select();}function cornerInputKey(e){if(e.key==='Enter'){e.stopPropagation();changeCorner(floatingCornerIndex,e.target.value);hideCornerInput();}else if(e.key==='Escape'){e.stopPropagation();hideCornerInput();}}function toggleCornerLink(flag){persist();st.linkedCorners=flag;if(flag){let n=st.radii[0];st.radii=[n,n,n,n];}render();}
+function configurePattern(){if(st.configured)return;persist();st.configured=true;selection='pattern';render();toast('已启用唯一基础图案：孔阵列从边界几何中心向四周生成（简化示意）');}
+function setOptimization(v){persist();st.optC=v;render();if(v)toast('局部孔位优化 C 已开启（只演示开关，不计算孔位微调）');}
+function convertBoundary(){if(st.converted)return;persist();st.originShape={shape:st.shape,width:st.width,height:st.height,radius:st.radius,radii:st.radii.slice(),linkedCorners:st.linkedCorners};st.converted=true;render();toast('已进入 Path 身份示意；来源形状参数保留，真实 Bézier 内核未实现');}
+function restoreBoundary(){if(!st.converted||!st.originShape)return;persist();Object.assign(st,st.originShape);st.converted=false;st.originShape=null;nodeMode=false;render();toast('已恢复原生参数形状（原型状态）');}
+function deleteEntity(type,id){let target=type==='source'?st.sources:st.exclusions;let used=type==='source'?st.effects.filter(e=>e.sourceId===id):[];if(used.length&&!confirm('此源被 '+used.length+' 个效果引用，删除将同时解除这些引用。继续？'))return;if(!used.length&&!confirm('删除选中的对象？'))return;persist();st[type==='source'?'sources':'exclusions']=target.filter(o=>String(o.id)!==String(id));if(type==='source')st.effects=st.effects.filter(o=>o.sourceId!==id);selection=null;render();}
+function changeEntity(type,id,key,value){let arr=type==='source'?st.sources:st.exclusions,ob=arr.find(x=>String(x.id)===String(id));if(!ob)return;if(ob.locked&&['x','y','w','h','radius','rotation','range'].includes(key))return toast('此对象已锁定，请先解锁');if(key==='rotation'||['x','y','w','h','radius','range'].includes(key)){value=Number(value);if(!Number.isFinite(value))return toast('数值无效');if(['w','h','range'].includes(key)&&value<=0)return toast('尺寸必须大于零');if(key==='radius')value=Math.max(0,Math.min(value,ob.w/2,ob.h/2));}persist();if(['x','y'].includes(key)&&ob.pts?.length){let delta=value-ob[key];for(let p of ob.pts)p[key]+=delta;}ob[key]=value;render();}
+function addEffect(id){
+ const src=st.sources.find(x=>String(x.id)===String(id));if(!src)return;
+ if(st.effects.some(x=>String(x.sourceId)===String(id))){selection='source:'+id;render();toast('该源已关联孔径，可在当前面板修改目标值');return;}
+ persist();st.effects.push({id:'f'+Date.now(),sourceId:id,target:5,enabled:true});
+ selection='source:'+id;render();toast('已关联孔径；可直接在下方修改目标值');
+}
+function showPatternEffects(){selection='pattern';nodeMode=false;render();const el=$('effectStackGroup');if(el)el.scrollIntoView({block:'nearest'});}
+function openSourceCreator(){toggleMenu('source');}
+function cancelCurrentTool(){mode='select';drawing=null;gesture=null;drawPoints=[];draftCursor=null;suppressClick=false;render();}
+function changeEffect(id,key,value){let o=st.effects.find(e=>e.id===id);if(!o)return;persist();o[key]=value;render();}
+function moveEffect(id,dir){let idx=st.effects.findIndex(e=>e.id===id),n=idx+dir;if(idx<0||n<0||n>=st.effects.length)return;persist();[st.effects[idx],st.effects[n]]=[st.effects[n],st.effects[idx]];render();}
+function fieldHtml(label,prop,value,step='.1'){return '<div class="field"><label>'+label+'</label><input type="number" step="'+step+'" value="'+value+'" oninput="previewParam(\''+prop+'\',this.value)" onchange="finishLiveInput()"/></div>';}
+function treeRow(type,id,label,sym,ob){
+ let isActive=selection===type+(id!==undefined?':'+id:'');
+ let method="selectObject('"+type+"'"+(id!==undefined?",'"+id+"'":'')+")";
+ let status=ob?'<span class="tree-state">'+(!ob.enabled?'<span title="对象停用">停用</span>':'')+(ob.locked?'<span title="对象锁定">锁定</span>':'')+'</span>':'';
+ return '<div class="tree'+(isActive?' active':'')+(ob&&!ob.enabled?' inactive':'')+'"><span class="icon">'+icon(sym)+'</span><button class="tree txt" onclick="'+method+'">'+esc(label)+'</button>'+status+(ob?'<button class="mini" aria-label="'+(ob.visible?'隐藏':'显示')+'辅助" title="'+(ob.visible?'隐藏辅助':'显示辅助')+'" onclick="changeEntity(\''+type+'\',\''+id+'\',\'visible\','+(!ob.visible)+')"><span class="icon">'+icon(ob.visible?'eye':'eyeoff')+'</span></button>':'')+'</div>';
+}
+function renderTree(){
+ $('primaryList').innerHTML=treeRow('boundary',undefined,'主设计边界','boundary')+treeRow('pattern',undefined,'开孔图案','pattern');
+ $('regionList').innerHTML=st.exclusions.map((x,i)=>treeRow('exclude',x.id,({rect:'矩形',roundrect:'圆角矩形',ellipse:'椭圆',path:'自由路径'}[x.kind]||'')+' '+(i+1),'exclude',x)).join('');
+ $('sourceList').innerHTML=st.sources.map((src,i)=>treeRow('source',src.id,({point:'点',line:'线',area:'面'}[src.kind]||'')+' '+(i+1),src.kind||'point',src)).join('');
+ $('excludeCount').textContent=st.exclusions.length?'('+st.exclusions.length+')':'';
+ $('sourceCount').textContent=st.sources.length?'('+st.sources.length+')':'';
+ $('excludeSection').style.display=st.exclusions.length?'':'none';
+ $('sourceSection').style.display=st.sources.length?'':'none';
+}
+function fieldEntity(label,type,id,key,val,opts=''){return '<div class="field"><label>'+label+'</label><input type="number" '+opts+' value="'+val+'" oninput="previewEntity(\''+type+'\',\''+id+'\',\''+key+'\',this.value)" onchange="finishLiveInput()"/></div>';}
+function inspect(){
+ const sel=objBySelection();$('selTitle').textContent=sel.type==='boundary'?'主设计边界':sel.type==='pattern'?'开孔图案':sel.type==='source'?'干扰源':sel.type==='exclude'?'排除区域':'尚未选中';let html='';
+ if(sel.type==='boundary'){
+  html='<div class="prop-group"><div class="prop-title">主设计边界</div><div class="field"><label>几何类型</label><select onchange="setShape(this.value)" '+(st.converted?'disabled':'')+'>'+[['roundrect','矩形 / 圆角矩形'],['ellipse','椭圆'],['circle','圆形']].map(a=>'<option value="'+a[0]+'"'+(st.shape===a[0]?' selected':'')+'>'+a[1]+'</option>').join('')+'</select></div><div class="cols">'+fieldHtml('宽度 mm','width',st.width)+fieldHtml('高度 mm','height',st.height)+'</div><div class="meta">边界默认通过画布四角/四边的控制柄直接拖拽修改宽高；白色实体区域可点击选中。</div></div>';
+  if((st.shape==='roundrect'||st.shape==='rect')&&!st.converted){html+='<div class="prop-group"><div class="prop-title">圆角</div><label class="check"><input type="checkbox" '+(st.linkedCorners?'checked':'')+' onchange="toggleCornerLink(this.checked)"/> 四角联动</label><div class="round-corner-grid">'+['左上','右上','右下','左下'].map((label,i)=>'<div class="field"><label>'+label+' · mm</label><input type="number" min="0" step=".1" value="'+st.radii[i].toFixed(1)+'" oninput="previewCorner('+i+',this.value)" onchange="finishLiveInput()"/></div>').join('')+'</div><p class="meta">红色圆点位于圆弧 45° 中点，沿角部对角线拖动调整半径；双击直接输入。</p></div>';}
+  html+='<div class="prop-group"><div class="prop-title">曲线编辑</div>'+(st.converted?'<button class="soft full" onclick="restoreBoundary()">恢复转换前的形状</button><button class="ghost full" style="margin-top:8px" onclick="enterNode()">编辑节点</button><p class="meta">仅评审状态切换；未支持真实 Bézier 节点重构。</p>':'<button class="ghost full" onclick="convertBoundary()">转换为曲线</button><p class="meta">显式转换，原始参数保存在工程模型中。</p>')+'</div>';
+ }else if(sel.type==='pattern'){
+  html=(!st.configured?'<div class="prop-group"><div class="prop-title">开孔图案</div><p class="meta">项目始终包含唯一主开孔图案；开始配置后才生成孔。</p><button class="soft full" onclick="configurePattern()">设置孔型与阵列</button></div>':'<div class="prop-group"><div class="prop-title">孔型</div>'+fieldHtml('圆孔直径 mm','diam',st.diam)+'</div><div class="prop-group"><div class="prop-title">阵列</div><div class="field"><label>阵列类型</label><select disabled><option>矩形阵列（此原型仅演示此类）</option></select></div>'+fieldHtml('目标 Gap · 孔边净距 mm','gap',st.gap)+'<div class="cols">'+fieldHtml('原点偏移 X · mm','gridOffsetX',st.gridOffsetX)+fieldHtml('原点偏移 Y · mm','gridOffsetY',st.gridOffsetY)+'</div><div class="meta">默认基准为主设计边界几何中心，沿 X/Y 正负方向向外排布；同一对称外形的完整候选阵列两侧余量相等。当前未实现其他阵列类型和 Pitch 真实切换。</div></div><div class="prop-group"><div class="prop-title">边缘适配</div><label class="check"><input type="checkbox" '+(st.optC?'checked':'')+' onchange="setOptimization(this.checked)"/> 局部孔位优化（默认关闭）</label><div class="meta">'+(st.optC?'已开启；原型不执行优化计算':'默认关闭；孔中心不进行局部搜索')+'</div></div><div class="prop-group" id="effectStackGroup"><div class="prop-title">统一有序效果栈</div>'+(st.effects.length?st.effects.map((e,i)=>{let src=st.sources.find(x=>x.id===e.sourceId);return '<div class="effect"><div class="row-between"><strong>孔径目标 · '+(src?({point:'点',line:'线',area:'面'}[src.kind]||'')+'源 '+(st.sources.indexOf(src)+1):'缺失源')+'</strong><div class="stacktools">'+(src?'<button class="stack-link" title="查看关联源" onclick="selectObject(\'source\',\''+src.id+'\')">源</button>':'')+'<button onclick="moveEffect(\''+e.id+'\',-1)" title="上移"><svg class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button><button onclick="moveEffect(\''+e.id+'\',1)" title="下移"><svg class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></button></div></div><label class="check"><input type="checkbox" '+(e.enabled?'checked':'')+' onchange="changeEffect(\''+e.id+'\',\'enabled\',this.checked)"/> 启用</label><div class="field"><label>目标孔径 mm</label><input type="number" min="0.1" max="100" value="'+e.target+'" oninput="previewEffect(\''+e.id+'\',\'target\',this.value)" onchange="finishLiveInput()"/></div></div>';}).join(''):'<div class="empty-effect"><p class="meta">创建干扰源后，可在其属性面板关联孔径变化。</p><button class="soft full" onclick="openSourceCreator()">＋ 创建干扰源</button></div>')+'</div><div class="prop-group"><div class="prop-title">几何测量</div><div class="stat"><span>示意孔数量</span><span id="liveHoleCount">'+currentHoles.length+'</span><span>最窄孔宽</span><span>未计算</span><span>最窄实体宽度</span><span>未计算</span><span>实际最小孔间距</span><span>未计算</span><span>最小边缘留肉</span><span>未计算</span></div><p class="meta">简化圆孔预览不代表通用几何内核，更不作制造可行性判断。</p></div>');
+ }else if(sel.type==='source'){
+  const src=st.sources.find(x=>String(x.id)===sel.id);
+  if(src){
+   const kind=({point:'点',line:src.closed?'闭合线':'线',area:'面'}[src.kind]||'干扰');
+   const linked=st.effects.filter(e=>e.sourceId===src.id);
+   html='<div class="prop-group source-overview"><div class="prop-title">'+kind+'干扰源 <span class="muted-label">· '+(linked.length?'已关联':'尚未关联')+'</span></div><p class="meta">在画布中直接调整位置与范围，也可输入精确尺寸。</p></div>'
+    +'<div class="prop-group"><div class="prop-title">几何与影响</div><div class="cols">'
+    +fieldEntity('位置 X · mm','source',src.id,'x',src.x.toFixed(1))
+    +fieldEntity('位置 Y · mm','source',src.id,'y',src.y.toFixed(1))
+    +'</div>'+fieldEntity('影响距离 · mm','source',src.id,'range',src.range)
+    +(src.kind!=='point'?'<p class="meta">曲线作用带为近似预览；精确空间权重尚未实现。</p>':'')
+    +'</div><div class="prop-group" id="sourceBindings"><div class="prop-title">作用于图案 <span class="section-count">'+linked.length+'</span></div>';
+   if(linked.length){
+    html+=linked.map(e=>'<div class="binding-row"><div class="row-between"><strong>控制孔径</strong><span class="binding-state">'+(e.enabled?'作用中':'已停用')+'</span></div><div class="field"><label>目标孔径 · mm</label><input type="number" min=".1" max="100" value="'+e.target+'" oninput="previewEffect(\''+e.id+'\',\'target\',this.value)" onchange="finishLiveInput()"/></div><label class="check binding-switch"><input type="checkbox" '+(e.enabled?'checked':'')+' onchange="changeEffect(\''+e.id+'\',\'enabled\',this.checked)"/> 启用此关联</label></div>').join('')
+      +'<button class="ghost full" onclick="showPatternEffects()">查看图案的完整效果栈</button>';
+   }else{
+    html+='<p class="meta">此源尚未控制任何参数。建立关联后可在这里直接修改目标值，并查看实时孔阵列。</p>'
+      +'<button class="primary full" onclick="addEffect(\''+src.id+'\')">关联到孔径</button>';
+   }
+   html+='</div><div class="prop-group"><div class="prop-title">显示与编辑状态</div><div class="state-grid">'
+    +'<label class="check"><input type="checkbox" '+(src.enabled?'checked':'')+' onchange="changeEntity(\'source\',\''+src.id+'\',\'enabled\',this.checked)"/> 启用影响</label>'
+    +'<label class="check"><input type="checkbox" '+(src.visible?'checked':'')+' onchange="changeEntity(\'source\',\''+src.id+'\',\'visible\',this.checked)"/> 显示辅助</label>'
+    +'<label class="check"><input type="checkbox" '+(src.locked?'checked':'')+' onchange="changeEntity(\'source\',\''+src.id+'\',\'locked\',this.checked)"/> 锁定编辑</label>'
+    +'</div></div><div class="prop-group danger-group"><button class="ghost full" onclick="deleteEntity(\'source\',\''+src.id+'\')">删除干扰源…</button></div>';
+  }
+ }else if(sel.type==='exclude'){
+  const ex=st.exclusions.find(x=>String(x.id)===sel.id);if(ex){html='<div class="prop-group"><div class="prop-title">排除区域 · '+({rect:'矩形',roundrect:'圆角矩形',ellipse:'椭圆',path:'自由路径'}[ex.kind]||'几何')+'</div><label class="check"><input type="checkbox" '+(ex.enabled?'checked':'')+' onchange="changeEntity(\'exclude\',\''+ex.id+'\',\'enabled\',this.checked)"/> 启用排除作用</label><label class="check"><input type="checkbox" '+(ex.visible?'checked':'')+' onchange="changeEntity(\'exclude\',\''+ex.id+'\',\'visible\',this.checked)"/> 显示辅助轮廓</label><label class="check"><input type="checkbox" '+(ex.locked?'checked':'')+' onchange="changeEntity(\'exclude\',\''+ex.id+'\',\'locked\',this.checked)"/> 锁定编辑</label><div class="cols">'+fieldEntity('位置 X · mm','exclude',ex.id,'x',ex.x.toFixed(1))+fieldEntity('位置 Y · mm','exclude',ex.id,'y',ex.y.toFixed(1))+'</div><div class="cols">'+fieldEntity('宽度 · mm','exclude',ex.id,'w',ex.w.toFixed(1))+fieldEntity('高度 · mm','exclude',ex.id,'h',ex.h.toFixed(1))+'</div>'+ (ex.kind==='roundrect'?fieldEntity('圆角半径 · mm','exclude',ex.id,'radius',ex.radius||0):'')+fieldEntity('旋转角度 · °','exclude',ex.id,'rotation',ex.rotation||0)+'<div class="meta">排除区独立于主边界。已恢复位置、尺寸、旋转、形状参数入口；此原型的曲线和精确相交计算仍待实现。</div></div><div class="prop-group"><button class="ghost full" onclick="deleteEntity(\'exclude\',\''+ex.id+'\')">删除排除区域…</button></div>';}
+ }else html='<div class="prop-group"><div class="prop-title">未选中</div><p class="meta">点击主设计区域白色实体可选中边界；黑孔选中唯一开孔图案。点击排除区/干扰源辅助轮廓可选中相应对象。</p></div>';
+ $('inspector').innerHTML=html;
+}
+function inDomain(px,py){let x=px-st.originX,y=py-st.originY,w=st.width,h=st.height;if(x<-1e-9||y<-1e-9||x>w+1e-9||y>h+1e-9)return false;if(st.shape==='ellipse'||st.shape==='circle'){let a=w/2,b=h/2;return ((x-a)/a)**2+((y-b)/b)**2<=1+1e-9;}
+ if(st.shape!=='roundrect')return true;let r=st.radii||[st.radius,st.radius,st.radius,st.radius];if(x<r[0]&&y<r[0]&&(x-r[0])**2+(y-r[0])**2>r[0]**2+1e-8)return false;if(x>w-r[1]&&y<r[1]&&(x-(w-r[1]))**2+(y-r[1])**2>r[1]**2+1e-8)return false;if(x>w-r[2]&&y>h-r[2]&&(x-(w-r[2]))**2+(y-(h-r[2]))**2>r[2]**2+1e-8)return false;if(x<r[3]&&y>h-r[3]&&(x-r[3])**2+(y-(h-r[3]))**2>r[3]**2+1e-8)return false;return true;}
+function circleInside(x,y,r){for(let k=0;k<72;k++){let a=2*Math.PI*k/72;if(!inDomain(x+r*Math.cos(a),y+r*Math.sin(a)))return false;}return true;}
+function polyContains(pts,x,y){let yes=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if((a.y>y)!=(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)yes=!yes;}return yes;}
+function exclusionContains(e,px,py){if(e.kind==='path'&&e.pts?.length>=3){let cx=e.x+e.w/2,cy=e.y+e.h/2,a=-Number(e.rotation||0)*Math.PI/180,dx=px-cx,dy=py-cy;return polyContains(e.pts,dx*Math.cos(a)-dy*Math.sin(a)+cx,dx*Math.sin(a)+dy*Math.cos(a)+cy);}let cx=e.x+e.w/2,cy=e.y+e.h/2,angle=-Number(e.rotation||0)*Math.PI/180,dx=px-cx,dy=py-cy;let x=dx*Math.cos(angle)-dy*Math.sin(angle)+e.w/2,y=dx*Math.sin(angle)+dy*Math.cos(angle)+e.h/2;if(e.kind==='ellipse')return ((x-e.w/2)/(e.w/2))**2+((y-e.h/2)/(e.h/2))**2<=1;
+ if(e.kind==='roundrect'){let r=Math.min(e.radius||0,e.w/2,e.h/2),xx=Math.abs(x-e.w/2)-(e.w/2-r),yy=Math.abs(y-e.h/2)-(e.h/2-r);return Math.hypot(Math.max(xx,0),Math.max(yy,0))+Math.min(Math.max(xx,yy),0)-r<=0;}return x>=0&&x<=e.w&&y>=0&&y<=e.h;}
+function intersectsExclusion(x,y,r){return st.exclusions.some(e=>{if(!e.enabled)return false;if(exclusionContains(e,x,y))return true;for(let k=0;k<48;k++){let a=k*Math.PI*2/48;if(exclusionContains(e,x+r*Math.cos(a),y+r*Math.sin(a)))return true;}return false;});}
+function distanceSegment(x,y,a,b){let vx=b.x-a.x,vy=b.y-a.y,t=((x-a.x)*vx+(y-a.y)*vy)/Math.max(vx*vx+vy*vy,1e-9);t=Math.max(0,Math.min(1,t));return Math.hypot(x-a.x-t*vx,y-a.y-t*vy);}
+function sourceWeight(src,x,y){if(src.range<=0)return 0;let d=Math.hypot(x-src.x,y-src.y);if(src.kind!=='point'&&src.pts?.length>=2){d=Infinity;{const samples=pathSamples(src.pts,src.closed);for(let i=1;i<samples.length;i++)d=Math.min(d,distanceSegment(x,y,samples[i-1],samples[i]));}if(['ring','area'].includes(src.kind)){d=Math.min(d,distanceSegment(x,y,src.pts.at(-1),src.pts[0]));if(src.kind==='area'&&polyContains(src.pts,x,y))d=0;}}return Math.max(0,1-d/src.range);}
+function calcHoles(){if(!st.configured)return [];let pitch=st.diam+st.gap;if(pitch<=0)return [];let nx=Math.ceil(st.width/(2*pitch))+2,ny=Math.ceil(st.height/(2*pitch))+2;if((2*nx+1)*(2*ny+1)>3500)return [];let result=[],cx=st.originX+st.width/2+st.gridOffsetX,cy=st.originY+st.height/2+st.gridOffsetY;
+ // Generate symmetrically around the geometric center; no left-origin truncation.
+ for(let iy=-ny;iy<=ny;iy++){for(let ix=-nx;ix<=nx;ix++){let x=cx+ix*pitch,y=cy+iy*pitch,d=st.diam;for(let fx of st.effects){const src=st.sources.find(a=>a.id===fx.sourceId);if(!src||!src.enabled||!fx.enabled)continue;const w=sourceWeight(src,x,y);d=d+w*(fx.target-d);}let r=d/2;if(!Number.isFinite(r)||r<=0||!circleInside(x,y,r)||intersectsExclusion(x,y,r))continue;if(result.some(q=>Math.hypot(q.x-x,q.y-y)<q.r+r-1e-8))continue;result.push({x,y,r});}}
+ return result;}
+let transformInfo={ox:0,oy:0,scale:1};let svgNS='http://www.w3.org/2000/svg';function el(tag,attrs,parent){let n=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs||{}))n.setAttribute(k,v);if(parent)parent.appendChild(n);return n;}
+function canvasCoords(ev){let svg=$('scene'),pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;let p=pt.matrixTransform(svg.getScreenCTM().inverse());let x=(p.x-view.x)/view.zoom,y=(p.y-view.y)/view.zoom;return {sx:x,sy:y,x:(x-transformInfo.ox)/transformInfo.scale,y:(y-transformInfo.oy)/transformInfo.scale};}
+function roundedPath(x,y,w,h,rr){const [a,b,c,d]=rr.map(v=>Math.max(0,Math.min(v,w/2,h/2)));return `M ${x+a} ${y} L ${x+w-b} ${y} ${b?`A ${b} ${b} 0 0 1 ${x+w} ${y+b}`:`L ${x+w} ${y}`} L ${x+w} ${y+h-c} ${c?`A ${c} ${c} 0 0 1 ${x+w-c} ${y+h}`:`L ${x+w} ${y+h}`} L ${x+d} ${y+h} ${d?`A ${d} ${d} 0 0 1 ${x} ${y+h-d}`:`L ${x} ${y+h}`} L ${x} ${y+a} ${a?`A ${a} ${a} 0 0 1 ${x+a} ${y}`:`L ${x} ${y}`} Z`;}
+function boundarySVG(group){let x=st.originX,y=st.originY,w=st.width,h=st.height,shape;
+ if(st.shape==='ellipse'||st.shape==='circle')shape=el('ellipse',{cx:x+w/2,cy:y+h/2,rx:w/2,ry:h/2,class:'scene-boundary'+(selection==='boundary'?' active':'')},group);
+ else shape=el('path',{d:roundedPath(x,y,w,h,st.shape==='roundrect'?st.radii:[0,0,0,0]),class:'scene-boundary'+(selection==='boundary'?' active':'')},group);
+ shape.setAttribute('style','cursor:pointer');shape.addEventListener('click',e=>{if(mode!=='select')return;e.stopPropagation();if(nodeMode){toast('节点模式仅验证插点手势，真实 Bézier 节点算法尚未实现。');return;}selectObject('boundary');});shape.addEventListener('dblclick',e=>{e.stopPropagation();if(st.converted)enterNode();});
+ if(selection==='boundary'&&mode==='select'&&!nodeMode){
+  const hgroup=el('g',{'data-boundary-handles':'true'},group);
+  let edges=[['nw',x,y],['n',x+w/2,y],['ne',x+w,y],['e',x+w,y+h/2],['se',x+w,y+h],['s',x+w/2,y+h],['sw',x,y+h],['w',x,y+h/2]];
+  edges.forEach(([key,a,b])=>{const q=el('rect',{x:a-1.25,y:b-1.25,width:2.5,height:2.5,rx:.4,class:'resize-grip','data-resize':key},hgroup);q.setAttribute('cursor',['n','s'].includes(key)?'ns-resize':['e','w'].includes(key)?'ew-resize':(['ne','sw'].includes(key)?'nesw-resize':'nwse-resize'));q.addEventListener('click',ev=>ev.stopPropagation());});
+  if(['roundrect','rect'].includes(st.shape)&&!st.converted){let m=1-1/Math.sqrt(2),d=st.radii.map(r=>r>0?m*r:6);let corners=[[x+d[0],y+d[0]],[x+w-d[1],y+d[1]],[x+w-d[2],y+h-d[2]],[x+d[3],y+h-d[3]]];corners.forEach(([a,b],i)=>{let n=el('circle',{cx:a,cy:b,r:1.7,class:'radius-grip','data-corner':i},hgroup);n.setAttribute('cursor',i===0||i===2?'nwse-resize':'nesw-resize');n.addEventListener('click',ev=>ev.stopPropagation());n.addEventListener('dblclick',ev=>{ev.preventDefault();ev.stopPropagation();openCornerInput(i,ev.clientX,ev.clientY);});});}
+ }
+ if(nodeMode){let pts=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];for(const p of pts){let n=el('circle',{cx:p[0],cy:p[1],r:1.5,class:'node'},group);n.addEventListener('click',e=>{e.stopPropagation();toast('已选中节点（仅原型状态；未写真实曲线）');});}}
+}
+function pathCoords(pts){return pts.map(p=>p.x+','+p.y).join(' ');}
+// Source curve vertices use relative in/out Bézier handles. Draft Pen-tool gesture:
+// click places a straight anchor; press-drag creates symmetric Bézier handles.
+function sourcePathD(pts,closed=false){
+ if(!pts?.length)return '';
+ let d=`M ${pts[0].x} ${pts[0].y}`;
+ let length=closed?pts.length:pts.length-1;
+ for(let i=0;i<length;i++){
+  const a=pts[i],b=pts[(i+1)%pts.length];
+  if(a.out||b.in){const ca=a.out?{x:a.x+a.out.x,y:a.y+a.out.y}:a,cb=b.in?{x:b.x+b.in.x,y:b.y+b.in.y}:b;d+=` C ${ca.x} ${ca.y} ${cb.x} ${cb.y} ${b.x} ${b.y}`;}
+  else d+=` L ${b.x} ${b.y}`;
+ }
+ return d+(closed?' Z':'');
+}
+function pathSamples(pts,closed=false){
+ if(!pts?.length)return [];
+ let samples=[{x:pts[0].x,y:pts[0].y}],segments=closed?pts.length:pts.length-1;
+ for(let i=0;i<segments;i++){
+  let a=pts[i],b=pts[(i+1)%pts.length],ca=a.out?{x:a.x+a.out.x,y:a.y+a.out.y}:a,cb=b.in?{x:b.x+b.in.x,y:b.y+b.in.y}:b;
+  const curved=Boolean(a.out||b.in),n=curved?24:1;
+  for(let t=1;t<=n;t++){
+   let u=t/n,v=1-u;
+   samples.push(curved?{x:v*v*v*a.x+3*v*v*u*ca.x+3*v*u*u*cb.x+u*u*u*b.x,y:v*v*v*a.y+3*v*v*u*ca.y+3*v*u*u*cb.y+u*u*u*b.y}:{x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});
+  }
+ }
+ return samples;
+}
+function bandOffsetPoints(samples,r){
+ const left=[],right=[];
+ for(let i=0;i<samples.length;i++){
+  const prev=samples[Math.max(i-1,0)],next=samples[Math.min(i+1,samples.length-1)];
+  let dx=next.x-prev.x,dy=next.y-prev.y,l=Math.hypot(dx,dy)||1;
+  left.push({x:samples[i].x-dy*r/l,y:samples[i].y+dx*r/l});
+  right.push({x:samples[i].x+dy*r/l,y:samples[i].y-dx*r/l});
+ }
+ return {left,right};
+}
+function pointAtSource(src){return st.sources.find(v=>v.id===src)}
+function updateSourceBounds(src){
+ if(!src.pts?.length)return;
+ let pts=pathSamples(src.pts,src.closed);
+ if(!pts.length)return;
+ let xs=pts.map(a=>a.x),ys=pts.map(a=>a.y);
+ src.x=Math.min(...xs);src.y=Math.min(...ys);src.w=Math.max(...xs)-src.x;src.h=Math.max(...ys)-src.y;
+}
+function addSourceGrip(parent,src,tag,attrs){
+ const q=el(tag,{...attrs,'data-source-id':src.id},parent);
+ q.addEventListener('click',ev=>{if(mode==='select'){ev.stopPropagation();selectObject('source',src.id);}});
+ return q;
+}
+
+function renderCanvas(){const geo=$('geometry');geo.innerHTML='';$('camera').setAttribute('transform','translate('+view.x+' '+view.y+') scale('+view.zoom+')');transformInfo={...fitTransform};let group=el('g',{transform:`translate(${fitTransform.ox} ${fitTransform.oy}) scale(${fitTransform.scale})`},geo);boundarySVG(group);currentHoles=calcHoles();for(const h of currentHoles){let c=el('circle',{cx:h.x,cy:h.y,r:h.r,class:'hole',stroke:'none'},group);c.addEventListener('click',e=>{if(mode!=='select')return;e.stopPropagation();selectObject('pattern');});}
+ for(const e of st.exclusions){if(!e.visible)continue;let q;if(e.kind==='ellipse')q=el('ellipse',{cx:e.x+e.w/2,cy:e.y+e.h/2,rx:e.w/2,ry:e.h/2,class:'excl'},group);else if(e.kind==='path'&&e.pts?.length>=3)q=el('polygon',{points:pathCoords(e.pts),class:'excl'},group);else q=el('rect',{x:e.x,y:e.y,width:e.w,height:e.h,rx:e.kind==='roundrect'?e.radius||0:0,class:'excl'},group);
+ if(e.rotation)q.setAttribute('transform',`rotate(${e.rotation} ${e.x+e.w/2} ${e.y+e.h/2})`);q.addEventListener('click',ev=>{if(mode!=='select')return;ev.stopPropagation();selectObject('exclude',e.id)});}
+   for(const src of st.sources){
+    if(!src.visible)continue;
+    const active=selection==='source:'+src.id;
+    const sg=el('g',{'data-field-source':src.id},group);
+    if(src.kind==='point'){
+      addSourceGrip(sg,src,'circle',{cx:src.x,cy:src.y,r:src.range,class:'source-range-disk','data-source-select':'1'});
+      addSourceGrip(sg,src,'circle',{cx:src.x,cy:src.y,r:src.range,class:'source-range-outline','data-source-ring':'1'});
+      addSourceGrip(sg,src,'circle',{cx:src.x,cy:src.y,r:3.1,class:'source-center-handle','data-source-center':'1'});
+      if(active){
+        el('line',{x1:src.x,y1:src.y,x2:src.x+src.range,y2:src.y,stroke:'#377bd6','stroke-dasharray':'3 2','stroke-width':.7,'pointer-events':'none'},sg);
+        addSourceGrip(sg,src,'circle',{cx:src.x+src.range,cy:src.y,r:2.5,class:'source-range-handle','data-source-ring':'1'});
+      }
+    } else if(src.kind==='line'&&src.pts?.length>=2){
+      const d=sourcePathD(src.pts,src.closed),samples=pathSamples(src.pts,src.closed);
+      addSourceGrip(sg,src,'path',{d,stroke:'#4b91df','stroke-width':2*src.range,class:'source-band','data-source-select':'1'});
+      const offsets=bandOffsetPoints(samples,src.range);
+      for(const points of [offsets.left,offsets.right])addSourceGrip(sg,src,'polyline',{points:pathCoords(points),class:'source-offset','data-source-ring':'1'});
+      addSourceGrip(sg,src,'path',{d,class:'source-curve','data-source-select':'1'});
+      if(active){
+        src.pts.forEach((p,i)=>{
+          for(const h of ['in','out'])if(p[h]){
+            const hx=p.x+p[h].x,hy=p.y+p[h].y;
+            el('line',{x1:p.x,y1:p.y,x2:hx,y2:hy,class:'source-tangent-line'},sg);
+            addSourceGrip(sg,src,'circle',{cx:hx,cy:hy,r:1.8,class:'source-tangent-handle','data-source-tangent':h,'data-node-index':i});
+          }
+          addSourceGrip(sg,src,'circle',{cx:p.x,cy:p.y,r:2.8,class:'source-node'+(i===0?' first':''),'data-source-node':i});
+        });
+        if(src.pts?.length){const iMid=Math.floor(samples.length/2),mid=samples[iMid],prev=samples[Math.max(0,iMid-1)],next=samples[Math.min(samples.length-1,iMid+1)];
+          let dx=next.x-prev.x,dy=next.y-prev.y,len=Math.hypot(dx,dy)||1;
+          const hx=mid.x-dy/len*src.range,hy=mid.y+dx/len*src.range;
+          el('line',{x1:mid.x,y1:mid.y,x2:hx,y2:hy,stroke:'#377bd6','stroke-width':.6,'stroke-dasharray':'2 3','pointer-events':'none'},sg);
+          addSourceGrip(sg,src,'circle',{cx:hx,cy:hy,r:2.5,class:'source-range-handle','data-source-ring':'1'});
+        }
+      }
+    }else{
+      let q;if(src.kind==='area'&&src.areaShape==='ellipse')q=el('ellipse',{cx:src.x+src.w/2,cy:src.y+src.h/2,rx:src.w/2,ry:src.h/2,fill:'#438be12a',class:'source-shape'},sg);
+      else if(src.kind==='area'&&['rect','roundrect'].includes(src.areaShape))q=el('rect',{x:src.x,y:src.y,width:src.w,height:src.h,rx:src.areaShape==='roundrect'?Math.min(8,src.w/5,src.h/5):0,fill:'#438be12a',class:'source-shape'},sg);
+      else q=el(src.kind==='area'||src.closed?'polygon':'polyline',{points:pathCoords(src.pts||[]),fill:src.kind==='area'?'#438be12a':'none',class:'source-shape'},sg);
+      q.addEventListener('click',ev=>{if(mode==='select'){ev.stopPropagation();selectObject('source',src.id)}});
+      if(active&&src.pts?.length)src.pts.forEach((p,i)=>addSourceGrip(sg,src,'circle',{cx:p.x,cy:p.y,r:2.4,class:'source-node'+(i===0?' first':''),'data-source-node':i}));
+    }
+   }
+  if(drawing&&(mode==='exclude'&&excludeKind!=='path'||mode==='source'&&sourceKind==='area'&&areaShape!=='path')){
+    let x=Math.min(drawing.x,drawing.x2),y=Math.min(drawing.y,drawing.y2),w=Math.abs(drawing.x2-drawing.x),h=Math.abs(drawing.y2-drawing.y),kind=mode==='exclude'?excludeKind:areaShape;
+    const attrs={x,y,width:w,height:h,rx:kind==='roundrect'?Math.min(6,w/3,h/3):0,class:mode==='exclude'?'excl':'source-shape',fill:mode==='exclude'?undefined:'#7585b01b'};
+    if(kind==='ellipse')el('ellipse',{cx:x+w/2,cy:y+h/2,rx:w/2,ry:h/2,class:attrs.class,fill:attrs.fill},group);else el('rect',attrs,group);
+  }
+  if(drawPoints.length){
+   const draftD=sourcePathD(drawPoints,false);
+   if(drawPoints.length>1)el('path',{d:draftD,class:'draft-segment'},group);
+   if(draftCursor){const last=drawPoints.at(-1),out=last.out?{x:last.x+last.out.x,y:last.y+last.out.y}:last;
+      const nextPath=last.out?`M ${last.x} ${last.y} C ${out.x} ${out.y} ${draftCursor.x} ${draftCursor.y} ${draftCursor.x} ${draftCursor.y}`:`M ${last.x} ${last.y} L ${draftCursor.x} ${draftCursor.y}`;
+      el('path',{d:nextPath,class:'draft-guide'},group);
+   }
+   drawPoints.forEach((p,i)=>{
+      for(const h of ['in','out'])if(p[h]){el('line',{x1:p.x,y1:p.y,x2:p.x+p[h].x,y2:p.y+p[h].y,class:'draft-anchor-drag'},group);el('circle',{cx:p.x+p[h].x,cy:p.y+p[h].y,r:1.5,class:'source-tangent-handle','pointer-events':'none'},group);}
+      el('circle',{cx:p.x,cy:p.y,r:i===0?3.1:2.5,class:'source-node'+(i===0?' first':''),'pointer-events':'none'},group);
+   });
+   if(draftCursor)el('circle',{cx:draftCursor.x,cy:draftCursor.y,r:1.3,fill:'#377bd6',opacity:.55,'pointer-events':'none'},group);
+  }
+  if(gesture?.penAnchor){const a=gesture.penAnchor.anchor,h=gesture.penAnchor.handle;
+    el('line',{x1:a.x,y1:a.y,x2:a.x+h.x,y2:a.y+h.y,class:'draft-anchor-drag'},group);
+    el('line',{x1:a.x,y1:a.y,x2:a.x-h.x,y2:a.y-h.y,class:'draft-anchor-drag'},group);
+    el('circle',{cx:a.x,cy:a.y,r:3,class:'source-node'},group);
+    el('circle',{cx:a.x+h.x,cy:a.y+h.y,r:1.7,class:'source-tangent-handle','pointer-events':'none'},group);
+    el('circle',{cx:a.x-h.x,cy:a.y-h.y,r:1.7,class:'source-tangent-handle','pointer-events':'none'},group);
+  }
+const fg=group.querySelector('[data-boundary-handles]');if(fg)group.appendChild(fg);
+$('stageBanner').textContent=st.configured?'仅交互评审 · 中心阵列近似预览':'仅交互评审 · 尚未配置开孔图案';$('zoomLabel').textContent=Math.round(view.zoom*100)+'%';$('work').classList.toggle('mode-draw',mode!=='select');$('workhint').textContent=mode==='exclude'?(excludeKind==='path'?'单击逐点绘制，点击起点闭合；Esc 取消':'拖动绘制排除区域；Esc 取消'):mode==='source'?(sourceKind==='line'?'线源：单击添加直线节点，按下拖动生成 Bézier 切线；Enter 完成、右键取消。选中后拖动蓝色节点/切线，圆环调整影响距离。':sourceKind==='area'?'面源：绘制轮廓并提交，Esc 取消':'点源：单击建立。选中后拖动中心移动，拖动外圈调整蓝色影响范围；绘制中右键取消'):nodeMode?'节点编辑：单击曲线段插点，Esc 退出；真实 Bézier 未实现':'白色实体区域选主边界；黑孔选图案；蓝色方柄调整尺寸（Shift + 角柄锁定宽高比例），红点沿对角线调整圆角；中键平移';
+ const editing=mode!=='select',bar=$('modeStrip'),finish=$('modeFinish');
+ bar.classList.toggle('hidden',!editing);$('stageBanner').classList.toggle('hidden',editing);$('workhint').classList.toggle('hidden',editing);
+ if(editing){
+  let isLine=mode==='source'&&sourceKind==='line',isPath=(mode==='exclude'&&excludeKind==='path')||(mode==='source'&&sourceKind==='area'&&areaShape==='path');
+  $('modeTitle').textContent=mode==='exclude'?'创建排除区域':sourceKind==='point'?'创建点源':sourceKind==='line'?'绘制线源':'绘制面源';
+  $('modeDetail').textContent=isLine?'已放置 '+drawPoints.length+' 个节点 · 单击放点，拖动创建曲线切线':isPath?'已放置 '+drawPoints.length+' 个节点 · 点击起点闭合':mode==='source'&&sourceKind==='point'?'在画布单击放置源中心':'在画布按住并拖动创建区域';
+  finish.style.display=isLine?'inline-flex':'none';finish.disabled=drawPoints.length<2;
+ }
+ $('statusRight').textContent='单位 mm · 示意圆孔 '+currentHoles.length+' · 局部优化 '+(st.optC?'开（无算法）':'关闭');}
+function render(){if(!st)return;$('docTitle').textContent=st.name+(st.dirty?' ●':'')+' · 交互评审';renderTree();renderCanvas();inspect();}
+function enterNode(){if(!st.converted)return toast('先通过属性面板「转换为曲线」');selection='boundary';nodeMode=true;render();}
+function viewportSize(){const r=$('work').getBoundingClientRect();return {w:Math.max(320,Math.round(r.width)),h:Math.max(240,Math.round(r.height))};}
+function goFit(){
+ if(!st)return;const {w,h}=viewportSize();$('scene').setAttribute('viewBox','0 0 '+w+' '+h);
+ const mx=Math.max(40,Math.min(88,w*.1)),my=Math.max(40,Math.min(80,h*.12));
+ const scale=Math.max(.01,Math.min((w-2*mx)/st.width,(h-2*my)/st.height,4));
+ fitTransform={scale,ox:(w-st.width*scale)/2-st.originX*scale,oy:(h-st.height*scale)/2-st.originY*scale};
+ view={zoom:1,x:0,y:0};renderCanvas();
+}
+function zoomBy(f,cx,cy){const {w,h}=viewportSize();cx=cx===undefined?w/2:cx;cy=cy===undefined?h/2:cy;let z=Math.min(5,Math.max(.3,view.zoom*f)),ratio=z/view.zoom;view.x=cx-(cx-view.x)*ratio;view.y=cy-(cy-view.y)*ratio;view.zoom=z;renderCanvas();}
+const svg=$('scene');svg.addEventListener('wheel',e=>{e.preventDefault();let p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let s=p.matrixTransform(svg.getScreenCTM().inverse());zoomBy(Math.exp(-e.deltaY*.001),s.x,s.y);},{passive:false});
+let gesture=null;
+svg.addEventListener('pointerdown',e=>{
+ if(e.button===1){e.preventDefault();gesture={pan:true,x:e.clientX,y:e.clientY};svg.setPointerCapture(e.pointerId);$('work').classList.add('mode-pan');return;}
+ if(e.button!==0)return;
+ const sourceHandle=e.target.closest?.('[data-source-id]');
+ if(mode==='select'&&sourceHandle){
+   const id=sourceHandle.getAttribute('data-source-id'),src=pointAtSource(id);
+   if(src&&!src.locked){
+    let typ=sourceHandle.hasAttribute('data-source-ring')?'range':sourceHandle.hasAttribute('data-source-center')?'center':sourceHandle.hasAttribute('data-source-tangent')?'tangent':sourceHandle.hasAttribute('data-source-node')?'node':null;
+    if(typ){e.preventDefault();const at=canvasCoords(e),idx=Number(sourceHandle.getAttribute('data-node-index')||sourceHandle.getAttribute('data-source-node')||0);
+      gesture={sourceEdit:true,sourceId:id,typ,idx,which:sourceHandle.getAttribute('data-source-tangent'),start:at,original:JSON.parse(JSON.stringify(src)),changed:false};
+      selection='source:'+id;svg.setPointerCapture(e.pointerId);return;
+    }
+   }
+ }
+ const resize=e.target.closest?.('[data-resize]'),corner=e.target.closest?.('[data-corner]');
+ if(mode==='select'&&!nodeMode&&selection==='boundary'&&(resize||corner)){
+  if(corner){const idx=Number(corner.getAttribute('data-corner'));const t=performance.now();if(lastCornerPointer&&lastCornerPointer.idx===idx&&t-lastCornerPointer.t<450){openCornerInput(idx,e.clientX,e.clientY);lastCornerPointer=null;e.preventDefault();return;}lastCornerPointer={idx,t};}
+  e.preventDefault();let p=canvasCoords(e);gesture={editShape:true,key:resize?.getAttribute('data-resize'),corner:corner?Number(corner.getAttribute('data-corner')):null,start:p,original:{x:st.originX,y:st.originY,w:st.width,h:st.height,radii:st.radii.slice()},changed:false};svg.setPointerCapture(e.pointerId);return;
+ }
+ if((mode==='source'&&sourceKind==='line')||(mode==='source'&&sourceKind==='area'&&areaShape==='path')||(mode==='exclude'&&excludeKind==='path')){
+   const p=canvasCoords(e),first=drawPoints[0];
+   if(first&&drawPoints.length>=3&&Math.hypot(first.x-p.x,first.y-p.y)<4){
+     e.preventDefault();suppressClick=true;
+     if(mode==='exclude')commitPathExclude();else commitSource(true);
+     return;
+   }
+   if(drawPoints.length&&Math.hypot(drawPoints.at(-1).x-p.x,drawPoints.at(-1).y-p.y)<.8)return;
+   e.preventDefault();gesture={penAnchor:{anchor:{x:p.x,y:p.y},handle:{x:0,y:0}},changed:false};draftCursor=p;
+   svg.setPointerCapture(e.pointerId);return;
+ }
+ if(mode==='exclude'&&excludeKind!=='path'||mode==='source'&&sourceKind==='area'&&areaShape!=='path'){
+   const p=canvasCoords(e);drawing={x:p.x,y:p.y,x2:p.x,y2:p.y};gesture={draw:true};svg.setPointerCapture(e.pointerId);
+ }
+});
+svg.addEventListener('pointermove',e=>{
+  if(!gesture){if(mode==='source'&&sourceKind!=='point'||mode==='exclude'&&excludeKind==='path'){draftCursor=canvasCoords(e);if(drawPoints.length)renderCanvas();}return;}
+ if(gesture.sourceEdit){
+   const g=gesture,p=canvasCoords(e),src=pointAtSource(g.sourceId);if(!src)return;
+   if(Math.hypot(p.x-g.start.x,p.y-g.start.y)<.12&&!g.changed)return;
+   if(!g.changed){persist();g.changed=true;}
+   const o=g.original,dx=p.x-g.start.x,dy=p.y-g.start.y;
+   if(g.typ==='range'){
+     const newRadius=Math.hypot(p.x-o.x,p.y-o.y); // point source: center-to-ring; line source: relative to reference line
+     if(src.kind==='point')src.range=Math.max(.5,Math.min(350,newRadius));
+     else{const samples=pathSamples(o.pts,o.closed);src.range=Math.max(.5,Math.min(350,Math.min(...samples.map((v,i)=>i?distanceSegment(p.x,p.y,samples[i-1],v):Infinity))));}
+   }else if(g.typ==='center'){src.x=o.x+dx;src.y=o.y+dy;if(src.kind==='point'&&src.pts?.length){src.pts[0].x=src.x;src.pts[0].y=src.y;}}
+   else if(g.typ==='node'&&src.pts?.[g.idx]){const target=src.pts[g.idx],orig=o.pts[g.idx];target.x=orig.x+dx;target.y=orig.y+dy;updateSourceBounds(src);}
+   else if(g.typ==='tangent'&&src.pts?.[g.idx]){
+     const node=src.pts[g.idx],orig=o.pts[g.idx],v={x:p.x-node.x,y:p.y-node.y};node[g.which]=v;
+     const other=g.which==='in'?'out':'in';node[other]={x:-v.x,y:-v.y};updateSourceBounds(src);
+   }
+   renderCanvas();return;
+ }
+ if(gesture.penAnchor){
+   const p=canvasCoords(e),g=gesture.penAnchor;g.handle={x:p.x-g.anchor.x,y:p.y-g.anchor.y};
+   if(Math.hypot(g.handle.x,g.handle.y)>.5)gesture.changed=true;
+   draftCursor=g.anchor;renderCanvas();return;
+ }
+ if(gesture.pan){let rc=svg.getBoundingClientRect();view.x+=(e.clientX-gesture.x)*800/rc.width;view.y+=(e.clientY-gesture.y)*560/rc.height;gesture.x=e.clientX;gesture.y=e.clientY;renderCanvas();return;}
+ if(gesture.draw&&drawing){let p=canvasCoords(e);drawing.x2=p.x;drawing.y2=p.y;renderCanvas();return;}
+ if(gesture.editShape){let p=canvasCoords(e),g=gesture,o=g.original;if(Math.hypot(p.x-g.start.x,p.y-g.start.y)<.25&&!g.changed)return;if(!g.changed){persist();g.changed=true;}
+  if(g.corner!==null){let idx=g.corner,k=1-1/Math.sqrt(2),dx=[p.x-o.x,o.x+o.w-p.x,o.x+o.w-p.x,p.x-o.x][idx],dy=[p.y-o.y,p.y-o.y,o.y+o.h-p.y,o.y+o.h-p.y][idx];let v=Math.max(0,Math.min((dx+dy)/(2*k),o.w/2,o.h/2));st.radii=g.original.radii.slice();if(st.linkedCorners)st.radii=[v,v,v,v];else st.radii[idx]=v;st.radius=st.radii[0];}
+  else{
+ let left=o.x,top=o.y,right=o.x+o.w,bottom=o.y+o.h,k=g.key;
+ if(k.includes('w'))left=Math.min(p.x,right-20);else if(k.includes('e'))right=Math.max(p.x,left+20);
+ if(k.includes('n'))top=Math.min(p.y,bottom-20);else if(k.includes('s'))bottom=Math.max(p.y,top+20);
+ if(e.shiftKey&&k.length===2){
+   const sx=(right-left)/o.w,sy=(bottom-top)/o.h;
+   const scale=Math.max(20/o.w,20/o.h,Math.abs(sx-1)>=Math.abs(sy-1)?sx:sy);
+   const W=o.w*scale,H=o.h*scale;
+   if(k.includes('w'))left=right-W;else right=left+W;
+   if(k.includes('n'))top=bottom-H;else bottom=top+H;
+ }
+ st.originX=left;st.originY=top;st.width=right-left;st.height=bottom-top;clampRadii();
+ }
+  renderCanvas();
+ }
+});
+svg.addEventListener('pointerup',e=>{
+ if(!gesture)return;
+ if(gesture.sourceEdit){const ch=gesture.changed;gesture=null;if(ch){suppressClick=true;render();}return;}
+ if(gesture.penAnchor){
+   const g=gesture.penAnchor,{anchor,handle}=g;
+   const p={...anchor};if(Math.hypot(handle.x,handle.y)>.7){p.out={...handle};p.in={x:-handle.x,y:-handle.y};}
+   drawPoints.push(p);draftCursor={...anchor};gesture=null;suppressClick=true;renderCanvas();return;
+ }
+ if(gesture.pan){gesture=null;$('work').classList.remove('mode-pan');return;}
+ if(gesture.editShape){let changed=gesture.changed;gesture=null;if(changed){suppressClick=true;render();}return;}
+ if(gesture.draw&&drawing&&mode==='source'){let x=Math.min(drawing.x,drawing.x2),y=Math.min(drawing.y,drawing.y2),w=Math.abs(drawing.x2-drawing.x),h=Math.abs(drawing.y2-drawing.y);gesture=null;drawing=null;suppressClick=true;if(w<4||h<4){renderCanvas();return toast('面源至少绘制 4×4 mm');}persist();let id='s'+Date.now();st.sources.push({id,kind:'area',areaShape,pts:[{x,y},{x:x+w,y},{x:x+w,y:y+h},{x,y:y+h}],x,y,w,h,range:38,enabled:true,visible:true,locked:false});mode='select';selection='source:'+id;render();return;}
+  if(gesture.draw&&drawing){let x=Math.min(drawing.x,drawing.x2),y=Math.min(drawing.y,drawing.y2),w=Math.abs(drawing.x2-drawing.x),h=Math.abs(drawing.y2-drawing.y);gesture=null;drawing=null;mode='select';suppressClick=true;if(w<4||h<4){renderCanvas();return toast('排除区域需至少绘制 4×4 mm');}persist();let id='e'+Date.now();st.exclusions.push({id,kind:excludeKind,x,y,w,h,radius:excludeKind==='roundrect'?Math.min(6,w/4,h/4):0,rotation:0,enabled:true,visible:true,locked:false});selection='exclude:'+id;render();}
+});
+function commitSource(closed=false){let len=sourceKind==='line'?2:sourceKind==='point'?1:3;if(drawPoints.length<len)return toast('创建该干扰源还需要至少 '+len+' 个不同节点');persist();let id='s'+Date.now(),pts=drawPoints.map(p=>({...p})),first=pts[0];st.sources.push({id,kind:sourceKind,pts,closed,areaShape:sourceKind==='area'?'path':undefined,x:first.x,y:first.y,w:Math.max(...pts.map(p=>p.x))-Math.min(...pts.map(p=>p.x)),h:Math.max(...pts.map(p=>p.y))-Math.min(...pts.map(p=>p.y)),range:38,enabled:true,visible:true,locked:false});drawPoints=[];draftCursor=null;mode='select';selection='source:'+id;render();if(sourceKind!=='point')toast('已创建'+sourceKind+'源轮廓；目前仍是近似交互预览，完整空间场算法待开发');}
+function commitPathExclude(){if(drawPoints.length<3)return toast('闭合排除区至少需要三个不同节点');persist();let id='e'+Date.now(),pts=drawPoints.map(p=>({...p}));let xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);st.exclusions.push({id,kind:'path',pts,x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys),rotation:0,enabled:true,visible:true,locked:false});drawPoints=[];draftCursor=null;mode='select';selection='exclude:'+id;render();toast('闭合路径仅作为原型几何预览，尚未完成真实 Bézier 编辑');}
+svg.addEventListener('click',e=>{if(suppressClick){suppressClick=false;e.stopPropagation();e.preventDefault();return;}},true);
+svg.addEventListener('click',e=>{
+   if(mode==='source'){
+   const p=canvasCoords(e);
+   if(sourceKind==='point'){drawPoints=[{x:p.x,y:p.y}];commitSource();return;}
+   if(sourceKind==='area'&&areaShape!=='path')return;
+   const first=drawPoints[0];if(first&&drawPoints.length>=3&&Math.hypot(first.x-p.x,first.y-p.y)<4){commitSource(true);return;}
+   if(drawPoints.length&&Math.hypot(drawPoints.at(-1).x-p.x,drawPoints.at(-1).y-p.y)<.8)return;
+   drawPoints.push({x:p.x,y:p.y});draftCursor=p;renderCanvas();return;
+  }
+if(mode==='exclude'&&excludeKind==='path'){
+  let p=canvasCoords(e),first=drawPoints[0];if(drawPoints.length>=3&&first&&Math.hypot(first.x-p.x,first.y-p.y)<3){commitPathExclude();return;}drawPoints.push({x:p.x,y:p.y});renderCanvas();return;
+ }
+ if(mode==='select'&&e.target===$('background')){selection=null;nodeMode=false;render();}
+});
+svg.addEventListener('contextmenu',e=>{
+ if(mode!=='select'){e.preventDefault();e.stopPropagation();mode='select';drawing=null;gesture=null;drawPoints=[];draftCursor=null;suppressClick=true;render();toast('已取消当前绘制，草稿未创建对象');}
+});
+svg.addEventListener('dblclick',e=>e.preventDefault());svg.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()});
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  if(floatingCornerIndex!==null){hideCornerInput();return;}
+  if($('modalRoot').innerHTML){closeModal();return;}if(!$('addMenu').classList.contains('hidden')){toggleMenu();return;}
+  if(mode!=='select'){mode='select';drawing=null;drawPoints=[];render();return;}if(nodeMode){nodeMode=false;render();return;}selection=null;render();
+ }
+ if(e.key==='Enter'&&mode==='source'&&sourceKind==='line'){e.preventDefault();commitSource(false);return;}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();}
+});
+document.addEventListener('pointerdown',e=>{let m=$('addMenu');if(!m.classList.contains('hidden')&&!e.target.closest('#addMenu')&&!e.target.closest('#addbtn')){m.classList.add('hidden');$('addbtn').setAttribute('aria-expanded','false');}});
+window.addEventListener('resize',()=>{if(st&&mode==='select')goFit();});
+st=newState();render();openNew();
+</script></body></html>
