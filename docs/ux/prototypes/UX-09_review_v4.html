@@ -251,9 +251,11 @@ function renderCanvas(){const geo=$('geometry');geo.innerHTML='';$('camera').set
           }
           addSourceGrip(sg,src,'circle',{cx:p.x,cy:p.y,r:2.8,class:'source-node'+(i===0?' first':''),'data-source-node':i});
         });
-        if(src.pts?.length){const mid=samples[Math.floor(samples.length/2)];
-          el('line',{x1:mid.x,y1:mid.y,x2:mid.x+src.range,y2:mid.y,stroke:'#377bd6','stroke-width':.6,'stroke-dasharray':'2 3','pointer-events':'none'},sg);
-          addSourceGrip(sg,src,'circle',{cx:mid.x+src.range,cy:mid.y,r:2.5,class:'source-range-handle','data-source-ring':'1'});
+        if(src.pts?.length){const iMid=Math.floor(samples.length/2),mid=samples[iMid],prev=samples[Math.max(0,iMid-1)],next=samples[Math.min(samples.length-1,iMid+1)];
+          let dx=next.x-prev.x,dy=next.y-prev.y,len=Math.hypot(dx,dy)||1;
+          const hx=mid.x-dy/len*src.range,hy=mid.y+dx/len*src.range;
+          el('line',{x1:mid.x,y1:mid.y,x2:hx,y2:hy,stroke:'#377bd6','stroke-width':.6,'stroke-dasharray':'2 3','pointer-events':'none'},sg);
+          addSourceGrip(sg,src,'circle',{cx:hx,cy:hy,r:2.5,class:'source-range-handle','data-source-ring':'1'});
         }
       }
     }else{
@@ -343,7 +345,7 @@ svg.addEventListener('pointermove',e=>{
      const newRadius=Math.hypot(p.x-o.x,p.y-o.y); // point source: center-to-ring; line source: relative to reference line
      if(src.kind==='point')src.range=Math.max(.5,Math.min(350,newRadius));
      else{const samples=pathSamples(o.pts,o.closed);src.range=Math.max(.5,Math.min(350,Math.min(...samples.map((v,i)=>i?distanceSegment(p.x,p.y,samples[i-1],v):Infinity))));}
-   }else if(g.typ==='center'){src.x=o.x+dx;src.y=o.y+dy;}
+   }else if(g.typ==='center'){src.x=o.x+dx;src.y=o.y+dy;if(src.kind==='point'&&src.pts?.length){src.pts[0].x=src.x;src.pts[0].y=src.y;}}
    else if(g.typ==='node'&&src.pts?.[g.idx]){const target=src.pts[g.idx],orig=o.pts[g.idx];target.x=orig.x+dx;target.y=orig.y+dy;updateSourceBounds(src);}
    else if(g.typ==='tangent'&&src.pts?.[g.idx]){
      const node=src.pts[g.idx],orig=o.pts[g.idx],v={x:p.x-node.x,y:p.y-node.y};node[g.which]=v;
